@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Smart gestion</title>
+  <meta name="theme-color" content="#090D0A">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./assets/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <p id="chargement">Chargement…</p>
+
+  <!-- Écran de connexion -->
+  <main id="ecran-connexion" class="connexion" hidden>
+    <img src="./assets/logo.png" alt="Smart gestion" class="logo-connexion">
+    <form id="form-connexion" class="carte">
+      <h1>Connexion</h1>
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="username" required>
+      <label for="mot-de-passe">Mot de passe</label>
+      <input id="mot-de-passe" type="password" autocomplete="current-password" required>
+      <p id="erreur-connexion" class="erreur" role="alert" hidden></p>
+      <button type="submit" class="btn btn-primaire">Se connecter</button>
+    </form>
+  </main>
+
+  <!-- Application -->
+  <div id="application" hidden>
+    <header class="entete">
+      <div class="marque"><img src="./assets/icon-192.png" alt=""><strong>SMART <span>GESTION</span></strong></div>
+      <span id="etat-reseau" class="badge">En ligne</span>
+    </header>
+
+    <main class="contenu">
+      <section data-vue="tableau">
+        <h2>Tableau de bord</h2>
+        <div class="carte">Indicateurs et rotation : étape 4.</div>
+      </section>
+      <section data-vue="stock" hidden>
+        <h2>Stock</h2>
+        <div class="carte">
+          <p id="test-base">Vérification de la base…</p>
+          <p class="secondaire">La liste des pièces arrive à l'étape 3.</p>
+        </div>
+      </section>
+      <section data-vue="entree" hidden>
+        <h2>Bon d'entrée</h2>
+        <div class="carte">Réception de colis et impression : étape 3.</div>
+      </section>
+      <section data-vue="sortie" hidden>
+        <h2>Sortie et retour</h2>
+        <div class="carte">Formulaires : étape 4.</div>
+      </section>
+      <section data-vue="plus" hidden>
+        <h2>Plus</h2>
+        <div class="carte">
+          <p>Inventaire, exports et journal : étape 5.</p>
+          <p id="compte" class="secondaire"></p>
+          <button id="btn-installer" class="btn btn-primaire" hidden>Installer l'application</button>
+          <button id="btn-deconnexion" class="btn btn-secondaire">Se déconnecter</button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="onglets" aria-label="Navigation">
+      <button data-onglet="tableau" class="actif"><svg viewBox="0 0 24 24"><path d="M4 13h6V4H4zM14 20h6V4h-6zM4 20h6v-3H4z"/></svg>Tableau</button>
+      <button data-onglet="stock"><svg viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"/></svg>Stock</button>
+      <button data-onglet="entree"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Entrée</button>
+      <button data-onglet="sortie"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 21h16"/></svg>Sortie</button>
+      <button data-onglet="plus"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Plus</button>
+    </nav>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
