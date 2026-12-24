@@ -43,20 +43,50 @@
       </section>
       <section data-vue="stock" hidden>
         <h2>Stock</h2>
-        <div class="carte">
-          <p id="test-base">Vérification de la base…</p>
-          <p class="secondaire">La liste des pièces arrive à l'étape 3.</p>
+        <p id="erreur-base" class="erreur" hidden></p>
+        <input id="recherche" type="search" placeholder="Référence, désignation, emplacement…">
+        <div id="filtres" class="filtres">
+          <button data-filtre="tous" class="actif">Tout</button><button data-filtre="alerte">Alertes</button>
+          <button data-filtre="rupture">Ruptures</button><button data-filtre="archive">Archives</button>
         </div>
+        <button id="btn-nouvelle-piece" class="btn btn-primaire">+ Nouvelle pièce</button>
+        <div id="liste-pieces" class="liste"></div>
       </section>
       <section data-vue="entree" hidden>
         <h2>Bon d'entrée</h2>
-        <div class="carte">Réception de colis et impression : étape 3.</div>
+        <form id="form-entree" class="carte">
+          <label for="entree-recherche">Chercher la pièce</label>
+          <input id="entree-recherche" type="search" placeholder="Référence ou désignation">
+          <select id="entree-piece" required aria-label="Pièce"></select>
+          <button type="button" id="btn-entree-nouvelle" class="btn btn-secondaire">+ Créer une pièce</button>
+          <label for="entree-quantite">Quantité reçue</label>
+          <input id="entree-quantite" type="number" min="1" step="1" inputmode="numeric" required>
+          <label for="entree-lot">Numéro de lot</label>
+          <input id="entree-lot">
+          <label for="entree-fournisseur">Fournisseur</label>
+          <select id="entree-fournisseur"></select>
+          <button type="button" id="btn-entree-fournisseur" class="btn btn-secondaire">+ Nouveau fournisseur</button>
+          <button type="submit" class="btn btn-primaire">Valider l'entrée</button>
+        </form>
+        <div id="succes-entree" class="carte" hidden>
+          <p id="texte-succes"></p>
+          <button id="btn-imprimer-entree" class="btn btn-primaire">Imprimer</button>
+        </div>
+        <h2>Dernières entrées</h2>
+        <div id="historique-entrees" class="liste"></div>
       </section>
       <section data-vue="sortie" hidden>
         <h2>Sortie et retour</h2>
         <div class="carte">Formulaires : étape 4.</div>
       </section>
       <section data-vue="plus" hidden>
+        <h2>Liste de courses</h2>
+        <div id="liste-courses" class="liste"></div>
+        <button id="btn-whatsapp" class="btn btn-primaire">Partager sur WhatsApp</button>
+        <button id="btn-csv" class="btn btn-secondaire">Télécharger en CSV</button>
+        <h2>Fournisseurs</h2>
+        <button id="btn-nouveau-fournisseur" class="btn btn-secondaire">+ Nouveau fournisseur</button>
+        <div id="liste-fournisseurs" class="liste"></div>
         <h2>Plus</h2>
         <div class="carte">
           <p>Inventaire, exports et journal : étape 5.</p>
@@ -75,6 +105,65 @@
       <button data-onglet="plus"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Plus</button>
     </nav>
   </div>
+
+
+  <dialog id="dlg-piece">
+    <form id="form-piece" class="carte">
+      <h2 id="titre-piece"></h2>
+      <label>Référence interne *<input name="reference_interne" required pattern="[A-Za-z0-9 ._/+\-]+" title="Lettres sans accents, chiffres, espace . _ / + -"></label>
+      <p id="doublon" class="erreur" hidden>⚠️ Cette référence existe déjà.</p>
+      <label>Référence OEM<input name="reference_oem" ></label>
+      <label>Désignation *<input name="designation" required></label>
+      <label>Catégorie<input name="categorie" ></label>
+      <label>Emplacement<input name="emplacement" ></label>
+      <label>Quantité disponible<input name="quantite_disponible" type="number" min="0" step="1" inputmode="numeric" value="0" required></label>
+      <label>Quantité réservée<input name="quantite_reservee" type="number" min="0" step="1" inputmode="numeric" value="0" required></label>
+      <label>Seuil minimum<input name="seuil_minimum" type="number" min="0" step="1" inputmode="numeric" value="0" required></label>
+      <p id="infos-piece" class="secondaire"></p>
+      <button type="submit" class="btn btn-primaire">Enregistrer</button>
+      <div id="actions-piece" class="actions">
+        <button type="button" id="btn-reimprimer-piece" class="btn btn-secondaire">Réimprimer</button>
+        <button type="button" id="btn-archiver" class="btn btn-secondaire"></button>
+        <button type="button" id="btn-supprimer" class="btn btn-secondaire">Supprimer</button>
+      </div>
+      <button type="button" class="btn btn-secondaire" data-fermer>Annuler</button>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-fournisseur">
+    <form id="form-fournisseur" class="carte">
+      <h2>Fournisseur</h2>
+      <label>Nom *<input name="nom" required></label>
+      <label>Téléphone<input name="telephone" type="tel"></label>
+      <label>Spécialité<input name="specialite" ></label>
+      <label>Délai (jours)<input name="delai_jours" type="number" min="0" step="1" inputmode="numeric" value="0" required></label>
+      <button type="submit" class="btn btn-primaire">Enregistrer</button>
+      <button type="button" id="btn-suppr-fournisseur" class="btn btn-secondaire">Supprimer</button>
+      <button type="button" class="btn btn-secondaire" data-fermer>Annuler</button>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-impression">
+    <form id="form-impression" class="carte">
+      <h2>Imprimer</h2>
+      <p id="imp-piece" class="secondaire"></p>
+      <label>Nombre de copies<input id="imp-copies" type="number" min="1" max="500" required></label>
+      <label>Modèle<select id="imp-mode">
+        <option value="A4">Fiche article A4</option><option value="ETIQUETTE">Étiquettes</option></select></label>
+      <label>Format des étiquettes<select id="imp-format">
+        <option value="planche">Planche A4 (4 par page)</option><option value="58">Thermique 58 mm</option>
+        <option value="80">Thermique 80 mm</option></select></label>
+      <button type="submit" class="btn btn-primaire">Voir l'aperçu</button>
+      <button type="button" class="btn btn-secondaire" data-fermer>Annuler</button>
+    </form>
+  </dialog>
+
+  <div id="barre-apercu">
+    <button id="btn-fermer-apercu" class="btn btn-secondaire">Fermer</button>
+    <button id="btn-imprimer" class="btn btn-primaire">Imprimer / PDF</button>
+  </div>
+  <div id="zone-impression"></div>
+  <style id="style-page"></style>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>

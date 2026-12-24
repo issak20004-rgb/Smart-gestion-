@@ -63,3 +63,81 @@ input:focus-visible, button:focus-visible { outline: 2px solid var(--lime); outl
 }
 .onglets svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .onglets button.actif { background: var(--lime); color: var(--fond); font-weight: 700; }
+
+/* ---------- Étape 3 ---------- */
+.contenu section > * + * { margin-top: 12px; }
+.liste { display: flex; flex-direction: column; gap: 8px; }
+.ligne {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%;
+  text-align: left; font: inherit; color: var(--blanc); background: var(--carte);
+  border: 1px solid var(--bordure); border-left: 4px solid var(--bordure); border-radius: 12px; padding: 10px 12px;
+}
+.ligne small { color: var(--gris); }
+.droite { text-align: right; }
+.droite b { font-size: 1.4rem; }
+.droite em { font-style: normal; font-size: .75rem; font-weight: 700; }
+.ligne.ok { border-left-color: var(--ok); } .ligne.ok em { color: var(--ok); }
+.ligne.alerte { border-left-color: var(--alerte); background: var(--fond-alerte); } .ligne.alerte em { color: var(--alerte); }
+.ligne.rupture { border-left-color: var(--rupture); background: var(--fond-rupture); } .ligne.rupture em { color: var(--rupture); }
+.filtres { display: flex; gap: 6px; }
+.filtres button { flex: 1; min-height: 40px; border-radius: 99px; border: 1px solid var(--bordure); background: none; color: var(--gris); font: inherit; font-size: .85rem; }
+.filtres button.actif { background: var(--lime); color: var(--fond); font-weight: 700; }
+.petit { width: auto; min-height: 40px; padding: 0 12px; font-size: .85rem; }
+.actions { display: flex; gap: 8px; }
+dialog { margin: auto; width: min(480px, 94vw); max-height: 92dvh; border: 0; background: none; color: var(--blanc); }
+dialog::backdrop { background: rgb(0 0 0 / .75); }
+dialog label { display: block; }
+
+/* ---------- Impression : 100 % noir sur blanc ---------- */
+#zone-impression, #barre-apercu { display: none; }
+body.mode-apercu { background: #fff; }
+body.mode-apercu #application { display: none !important; }
+body.mode-apercu #barre-apercu { display: flex; gap: 8px; position: sticky; top: 0; padding: 8px; background: var(--fond); z-index: 9; }
+body.mode-apercu #zone-impression { display: block; margin: 8px; }
+
+#zone-impression, #zone-impression * { color: #000; border-color: #000; }
+#zone-impression { font-family: Arial, Helvetica, sans-serif; line-height: 1.25; }
+.p-entete { display: flex; align-items: center; gap: 3mm; border-bottom: .5mm solid; padding-bottom: 2mm; }
+.p-entete img { width: 12mm; height: 12mm; }
+.p-entete div { flex: 1; }
+.p-entete strong { display: block; font-size: 13pt; }
+.p-entete small { font-size: 7pt; text-align: right; }
+.p-ref { font-weight: 900; text-align: center; overflow-wrap: anywhere; }
+.p-codes { display: flex; align-items: center; justify-content: space-between; gap: 4mm; margin: 2mm 0; }
+.p-codes svg { flex: 1; min-width: 0; max-height: 18mm; }
+.p-codes img { width: 22mm; height: 22mm; }
+#zone-impression table { width: 100%; border-collapse: collapse; }
+#zone-impression th, #zone-impression td { border: .2mm solid; padding: .6mm 1.5mm; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.p-pied { text-align: center; font-size: 7pt; margin-top: 2mm; border-top: .2mm solid; padding-top: 1mm; }
+
+.p-fiche { width: 194mm; font-size: 9.5pt; margin-bottom: 8mm; }
+.p-fiche .p-ref { font-size: 30pt; margin: 3mm 0; }
+.p-fiche h3 { font-size: 11pt; margin: 4mm 0 2mm; border-bottom: .3mm solid; }
+.p-colonnes { display: flex; gap: 4mm; align-items: flex-start; }
+.p-fiche .p-champs th { width: 40%; }
+.p-histo { margin-top: 2mm; font-size: 8pt; }
+
+.p-planche { width: 194mm; display: grid; grid-template-columns: 1fr 1fr; align-content: start; }
+.p-etiquette { border: .3mm dashed; padding: 3mm; font-size: 7.5pt; break-inside: avoid; }
+.p-etiquette .p-ref { font-size: 16pt; margin-top: 1mm; }
+.p-etiquette .p-entete img { width: 8mm; height: 8mm; }
+.p-etiquette .p-entete strong { font-size: 10pt; }
+.p-etiquette .p-codes svg { max-height: 13mm; }
+.p-etiquette .p-codes img { width: 17mm; height: 17mm; }
+#zone-impression .p-etiquette th, #zone-impression .p-etiquette td { padding: .2mm 1mm; }
+.thermique .p-etiquette { width: 54mm; margin-bottom: 4mm; padding: 1.5mm; }
+.thermique.t80 .p-etiquette { width: 76mm; }
+.thermique.t58 .p-codes { flex-direction: column; gap: 1.5mm; }
+.thermique.t58 .p-codes svg { width: 100%; flex: none; }
+.thermique .p-entete strong { font-size: 9pt; }
+.thermique .p-entete small { font-size: 6pt; }
+
+@media print {
+  html, body, body.mode-apercu { background: #fff; margin: 0; }
+  body > *:not(#zone-impression) { display: none !important; }
+  body.mode-apercu #zone-impression { display: block; margin: 0; zoom: 1 !important; }
+  .p-fiche { margin: 0; break-after: page; }
+  .p-planche { break-after: page; }
+  .thermique .p-etiquette { margin: 0; border: 0; break-after: page; }
+  #zone-impression > :last-child { break-after: auto; }
+}

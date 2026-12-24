@@ -1,4 +1,5 @@
 import { SUPABASE_URL, SUPABASE_KEY } from "./config.js";
+import { initStock, demarrerStock, arreterStock } from "./stock.js";
 
 const $ = (selecteur) => document.querySelector(selecteur);
 let db = null;          // client Supabase
@@ -17,16 +18,10 @@ function afficher(session) {
   if (session && !connecte) {
     $("#compte").textContent = "Connecté : " + session.user.email;
     // setTimeout : ne pas interroger la base pendant l'événement de connexion
-    setTimeout(testerBase, 0);
+    setTimeout(demarrerStock, 0);
   }
+  if (!session && connecte) setTimeout(arreterStock, 0);
   connecte = !!session;
-}
-
-async function testerBase() {
-  const { count, error } = await db.from("pieces").select("*", { count: "exact", head: true });
-  $("#test-base").textContent = error
-    ? "❌ Base inaccessible. Vérifiez l'étape 1 et config.js. " + (error.message || "")
-    : `✅ Base connectée : ${count} pièce(s).`;
 }
 
 function ouvrirOnglet(nom) {
@@ -91,5 +86,6 @@ if (!window.supabase) {
   montrerErreur("Remplissez d'abord le fichier config.js (adresse et clé Supabase).");
 } else {
   db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  initStock(db);
   db.auth.onAuthStateChange((_evenement, session) => afficher(session));
 }

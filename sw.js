@@ -1,6 +1,6 @@
 // Service worker : réseau d'abord, cache en secours (pour ouvrir l'appli hors ligne)
-const CACHE = "smart-gestion-v3";
-const FICHIERS = ["./", "./index.html", "./styles.css", "./app.js", "./config.js",
+const CACHE = "smart-gestion-v4";
+const FICHIERS = ["./", "./index.html", "./styles.css", "./app.js", "./stock.js", "./impression.js", "./config.js",
   "./manifest.json", "./assets/logo.png", "./assets/icon-192.png"];
 
 self.addEventListener("install", (e) => {
@@ -20,7 +20,7 @@ self.addEventListener("fetch", (e) => {
   const autorise = url.origin === location.origin || url.hostname === "cdn.jsdelivr.net";
   if (e.request.method !== "GET" || !autorise) return;
   e.respondWith(
-    fetch(e.request)
+    fetch(e.request, url.origin === location.origin ? { cache: "no-cache" } : {})
       .then((reponse) => {
         if (reponse.ok) {
           const copie = reponse.clone();
