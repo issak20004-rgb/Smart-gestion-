@@ -50,14 +50,6 @@
         </div>
         <h2>Mouvements des pièces</h2>
         <div id="graphique" class="carte"></div>
-        <h2>Historique des activités</h2>
-        <input id="histo-recherche" type="search" placeholder="Pièce, plaque, OR, destinataire, motif">
-        <div id="histo-filtres" class="filtres">
-          <button data-type="" class="actif">Tout</button><button data-type="ENTREE">Entrées</button>
-          <button data-type="SORTIE">Sorties</button><button data-type="RETOUR">Retours</button>
-        </div>
-        <div id="liste-historique" class="liste"></div>
-        <button id="btn-histo-plus" class="btn btn-secondaire" hidden>Voir plus</button>
         <h2 id="titre-rotation">Forte rotation</h2>
         <div id="liste-rotation" class="liste"></div>
         <h2 id="titre-dormantes">Pièces dormantes</h2>
@@ -137,6 +129,8 @@
         <h2>Sorties et retours</h2>
         <input id="retour-recherche" type="search" placeholder="OR, plaque, destinataire, référence">
         <div id="liste-sorties" class="liste"></div>
+        <h2>Historique des retours</h2>
+        <div id="liste-retours" class="liste"></div>
       </section>
       <section data-vue="defauts" hidden>
         <h2>Pièces défectueuses</h2>

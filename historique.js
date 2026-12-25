@@ -1,23 +1,18 @@
-// Historique cliquable et fiches détaillées (mouvement ou pièce)
+// Fiches détaillées (mouvement ou pièce)
 import { esc } from "./impression.js";
 import { creerGraphique } from "./graphique.js";
 
 const $ = (s) => document.querySelector(s);
-let db, rafraichir, aEffacer = null, pieces = [], mouvements = [], filtre = "", visibles = 15;
+let db, rafraichir, aEffacer = null, pieces = [];
 
 const NOMS = { ENTREE: "Entrée", SORTIE: "Sortie", RETOUR: "Retour", AJUSTEMENT: "Ajustement" };
 const trouver = (id) => pieces.find((p) => p.id === id);
 const dateFr = (d) => new Date(d).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" });
 const qte = (m) => (m.type === "AJUSTEMENT" && m.quantite > 0 ? "+" : "") + m.quantite;
 
-export async function chargerHistorique(listePieces) {
+// garde la liste des pièces pour l'affichage des détails
+export function chargerHistorique(listePieces) {
   pieces = listePieces;
-  let requete = db.from("mouvements_stock").select("*").order("created_at", { ascending: false }).limit(300);
-  if (filtre) requete = requete.eq("type", filtre);
-  const { data, error } = await requete;
-  if (error) throw new Error(error.message);
-  mouvements = data;
-  dessiner();
 }
 
 const ligne = (m) => {
@@ -27,18 +22,6 @@ const ligne = (m) => {
     ${m.immatriculation || m.or_numero ? " · " + esc(m.immatriculation || m.or_numero) : ""}</small></span>
     <span class="droite"><b>${qte(m)}</b><br><small>Détails ›</small></span></button>`;
 };
-
-function dessiner() {
-  const q = $("#histo-recherche").value.trim().toLowerCase();
-  const liste = mouvements.filter((m) => {
-    const p = trouver(m.piece_id);
-    return [p?.reference_interne, p?.designation, m.or_numero, m.immatriculation, m.mecanicien_nom, m.motif, m.lot_numero]
-      .join(" ").toLowerCase().includes(q);
-  });
-  $("#liste-historique").innerHTML = liste.slice(0, visibles).map(ligne).join("")
-    || `<p class="secondaire">Aucune activité.</p>`;
-  $("#btn-histo-plus").hidden = liste.length <= visibles;
-}
 
 // ---------- Fiches détaillées ----------
 async function lire(requete) {
@@ -129,15 +112,6 @@ export function initHistorique(client, recharger) {
   db = client;
   rafraichir = recharger;
   $("#form-effacer").addEventListener("submit", effacer);
-  $("#histo-recherche").addEventListener("input", () => { visibles = 15; dessiner(); });
-  $("#btn-histo-plus").addEventListener("click", () => { visibles += 15; dessiner(); });
-  $("#histo-filtres").addEventListener("click", (e) => {
-    if (e.target.dataset.type === undefined) return;
-    filtre = e.target.dataset.type;
-    visibles = 15;
-    document.querySelectorAll("[data-type]").forEach((b) => b.classList.toggle("actif", b === e.target));
-    chargerHistorique(pieces).catch((err) => alert(err.message));
-  });
   // un seul écouteur pour toutes les listes de l'application
   document.addEventListener("click", (e) => {
     if (e.target.closest("[data-retour], [data-reimprimer]")) return;

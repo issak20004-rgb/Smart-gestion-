@@ -40,7 +40,7 @@ export async function chargerAtelier(listePieces) {
     mvts().eq("type", "RETOUR").gte("created_at", sorties.at(-1).created_at)) : [];
   mouvements = await paquets(() => mvts().gte("created_at", depuis(Math.max(joursRotation, joursDormant, 56))));
 
-  dessinerSortie(); dessinerHistorique(); dessinerTableau(); majGraphique(mouvements); dessinerReglages();
+  dessinerSortie(); dessinerHistorique(); dessinerRetours(); dessinerTableau(); majGraphique(mouvements); dessinerReglages();
 }
 
 // ---------- Sortie ----------
@@ -126,6 +126,15 @@ function dessinerHistorique() {
       s.mecanicien_nom + (s.destinataire_type === "Autre personne" ? " (autre)" : "")].filter(Boolean).join(" · "))}</small></span>
       ${reste > 0 && !p?.supprime_le ? `<button class="btn btn-secondaire petit" data-retour="${s.id}">Retour</button>` : ""}</div>`;
   }).join("") || `<p class="secondaire">Aucune sortie.</p>`;
+}
+
+function dessinerRetours() {
+  $("#liste-retours").innerHTML = retours.slice(0, 30).map((r) => {
+    const p = trouver(r.piece_id);
+    return `<button class="ligne alerte" data-mvt="${r.id}"><span><strong>${esc(p?.reference_interne)}</strong> × ${r.quantite}
+      <br><small>${dateFr(r.created_at)} · ${esc(r.motif)} · ${esc(r.mecanicien_nom)}</small></span>
+      <small>Détails ›</small></button>`;
+  }).join("") || `<p class="secondaire">Aucun retour.</p>`;
 }
 
 function ouvrirRetour(sortie) {
