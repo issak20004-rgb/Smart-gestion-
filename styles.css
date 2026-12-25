@@ -203,3 +203,15 @@ textarea { padding: 10px 12px; }
 #def-details div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--bordure); }
 #def-details dt { color: var(--gris); }
 #def-details dd { text-align: right; overflow-wrap: anywhere; }
+
+/* ---------- Graphique des mouvements ---------- */
+.graphique svg { width: 100%; height: auto; display: block; }
+.graphique text { fill: var(--gris); font-size: 9px; }
+.graphique [data-periode] { cursor: pointer; }
+.g-repere { stroke: var(--bordure); stroke-width: 1; }
+.g-zone { fill: transparent; }
+.g-zone.choisie { fill: rgb(255 255 255 / .07); }
+.g-ENTREE { fill: #38BDF8; } .g-SORTIE { fill: var(--lime); } .g-RETOUR { fill: var(--alerte); }
+.puce { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; }
+.p-ENTREE { background: #38BDF8; } .p-SORTIE { background: var(--lime); } .p-RETOUR { background: var(--alerte); }
+.graphique > * + * { margin-top: 10px; }

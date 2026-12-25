@@ -1,5 +1,6 @@
 // Historique cliquable et fiches détaillées (mouvement ou pièce)
 import { esc } from "./impression.js";
+import { creerGraphique } from "./graphique.js";
 
 const $ = (s) => document.querySelector(s);
 let db, rafraichir, aEffacer = null, pieces = [], mouvements = [], filtre = "", visibles = 15;
@@ -92,16 +93,21 @@ async function detailMouvement(id) {
 }
 
 async function detailPiece(id) {
-  const [trouvees, liste] = await Promise.all([
+  const unAn = new Date(Date.now() - 366 * 86400000).toISOString();
+  const [trouvees, liste, annee] = await Promise.all([
     lire(db.from("pieces").select("*").eq("id", id)),
     lire(db.from("mouvements_stock").select("*").eq("piece_id", id).order("created_at", { ascending: false }).limit(100)),
+    lire(db.from("mouvements_stock").select("type, quantite, created_at").eq("piece_id", id)
+      .gte("created_at", unAn).order("created_at", { ascending: false }).limit(1000)),
   ]);
   const p = trouvees[0];
   if (!p) return montrer("Pièce supprimée", `<p>Cette pièce n'existe plus.</p>`);
-  montrer(p.reference_interne, blocPiece(p) + `<h3>Son historique</h3><div class="liste">${
+  montrer(p.reference_interne, `<h3>Entrées et sorties</h3><div id="graphique-piece"></div>`
+    + blocPiece(p) + `<h3>Son historique</h3><div class="liste">${
     liste.map(ligne).join("") || `<p class="secondaire">Aucun mouvement.</p>`}</div>`
     + (liste.length ? `<button type="button" class="btn btn-danger" data-effacer="${p.id}"
       data-ref="${esc(p.reference_interne)}">Supprimer l'historique de cette pièce</button>` : ""));
+  creerGraphique($("#graphique-piece"), ["semaines", "mois"])(annee);
 }
 
 async function effacer(e) {

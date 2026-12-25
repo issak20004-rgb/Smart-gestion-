@@ -48,6 +48,8 @@
         <div class="tuiles">
           <div><b id="kpi-entrees">0</b>Entrées</div><div><b id="kpi-sorties">0</b>Sorties</div><div><b id="kpi-retours">0</b>Retours</div>
         </div>
+        <h2>Mouvements des pièces</h2>
+        <div id="graphique" class="carte"></div>
         <h2>Historique des activités</h2>
         <input id="histo-recherche" type="search" placeholder="Pièce, plaque, OR, destinataire, motif">
         <div id="histo-filtres" class="filtres">
@@ -252,7 +254,7 @@
       <label>Quantité réservée<input name="quantite_reservee" type="number" min="0" step="1" inputmode="numeric" value="0" required></label>
       <label>Seuil minimum<input name="seuil_minimum" type="number" min="0" step="1" inputmode="numeric" value="0" required></label>
       <p id="infos-piece" class="secondaire"></p>
-      <button type="button" id="btn-voir-piece" class="btn btn-secondaire">Voir les détails et l'historique</button>
+      <button type="button" id="btn-voir-piece" class="btn btn-secondaire">Graphique, détails et historique</button>
       <button type="submit" class="btn btn-primaire">Enregistrer</button>
       <button type="button" id="btn-planche-piece" class="btn btn-secondaire">Ajouter à la planche</button>
       <div id="actions-piece" class="actions">

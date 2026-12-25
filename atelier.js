@@ -1,9 +1,10 @@
 // Sorties (anti-coulage), retours et tableau de bord
 import { esc } from "./impression.js";
+import { creerGraphique } from "./graphique.js";
 
 const $ = (s) => document.querySelector(s);
 const JOUR = 86400000;
-let db, rafraichir, pieces = [], mouvements = [], sorties = [], retours = [];
+let majGraphique, db, rafraichir, pieces = [], mouvements = [], sorties = [], retours = [];
 let mecaniciens = [], joursRotation = 30, joursDormant = 90, retourSur = null;
 
 const trouver = (id) => pieces.find((p) => p.id === id);
@@ -37,9 +38,9 @@ export async function chargerAtelier(listePieces) {
   sorties = s.data;
   retours = sorties.length ? await paquets(() =>
     mvts().eq("type", "RETOUR").gte("created_at", sorties.at(-1).created_at)) : [];
-  mouvements = await paquets(() => mvts().gte("created_at", depuis(Math.max(joursRotation, joursDormant, 1))));
+  mouvements = await paquets(() => mvts().gte("created_at", depuis(Math.max(joursRotation, joursDormant, 56))));
 
-  dessinerSortie(); dessinerHistorique(); dessinerTableau(); dessinerReglages();
+  dessinerSortie(); dessinerHistorique(); dessinerTableau(); majGraphique(mouvements); dessinerReglages();
 }
 
 // ---------- Sortie ----------
@@ -205,6 +206,7 @@ function dessinerReglages() {
 export function initAtelier(client, recharger) {
   db = client;
   rafraichir = recharger;
+  majGraphique = creerGraphique($("#graphique"), ["jours", "semaines"]);
   const sur = (s, ev, f) => $(s).addEventListener(ev, f);
   sur("#form-sortie", "input", () => { $("#sortie-succes").hidden = true; controler(); });
   sur("#sortie-recherche", "input", dessinerSortie);
