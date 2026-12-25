@@ -79,3 +79,53 @@ export function creerGraphique(boite, vues) {
   });
   return (nouveaux) => { mouvements = nouveaux; dessiner(); };
 }
+
+// Une ligne de barres par pièce ; toucher une pièce ouvre ses détails
+export function creerGraphiquePieces(boite) {
+  const DUREES = [[7, "7 jours"], [30, "30 jours"], [56, "8 semaines"]];
+  let jours = 30, visibles = 8, recherche = "", pieces = [], mouvements = [];
+  boite.classList.add("graphique");
+  boite.innerHTML = `<div class="filtres"></div>
+    <input type="search" placeholder="Chercher une pièce" aria-label="Chercher une pièce">
+    <p class="secondaire">${SERIES.map(([cle, nom]) => `<span class="puce p-${cle}"></span>${nom}`).join(" &nbsp; ")}</p>
+    <div class="liste"></div><button type="button" class="btn btn-secondaire" data-plus>Voir plus</button>`;
+  const echapper = (v) => String(v ?? "").replace(/[&<>"']/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  function dessiner() {
+    const debut = borne("jour", jours, 0);
+    const totaux = new Map();
+    mouvements.forEach((m) => {
+      if (Date.parse(m.created_at) < debut) return;
+      const t = totaux.get(m.piece_id) || { ENTREE: 0, SORTIE: 0, RETOUR: 0 };
+      if (m.type in t) t[m.type] += m.quantite;
+      totaux.set(m.piece_id, t);
+    });
+    const liste = pieces.filter((p) => p.actif &&
+      `${p.reference_interne} ${p.designation}`.toLowerCase().includes(recherche))
+      .map((p) => ({ p, t: totaux.get(p.id) || { ENTREE: 0, SORTIE: 0, RETOUR: 0 } }))
+      .map((x) => ({ ...x, somme: x.t.ENTREE + x.t.SORTIE + x.t.RETOUR }))
+      .sort((a, b) => b.somme - a.somme);
+    const max = Math.max(1, ...liste.flatMap((x) => SERIES.map(([cle]) => x.t[cle])));
+    boite.querySelector(".filtres").innerHTML = DUREES.map(([n, nom]) =>
+      `<button type="button" data-jours="${n}" class="${n === jours ? "actif" : ""}">${nom}</button>`).join("");
+    boite.querySelector(".liste").innerHTML = liste.slice(0, visibles).map(({ p, t }) =>
+      `<button type="button" class="g-piece" data-fiche="${p.id}">
+        <strong>${echapper(p.reference_interne)}</strong> <small>${echapper(p.designation)}</small>
+        ${SERIES.map(([cle, nom]) => `<span class="g-rang" aria-label="${nom} : ${t[cle]}">
+          <span class="g-piste"><i class="p-${cle}" style="width:${(t[cle] / max) * 100}%"></i></span><b>${t[cle]}</b></span>`).join("")}
+      </button>`).join("") || `<p class="secondaire">Aucune pièce.</p>`;
+    boite.querySelector("[data-plus]").hidden = liste.length <= visibles;
+  }
+
+  boite.addEventListener("click", (e) => {
+    if (e.target.dataset.jours) { jours = Number(e.target.dataset.jours); dessiner(); }
+    else if (e.target.closest("[data-plus]")) { visibles += 8; dessiner(); }
+  });
+  boite.querySelector("input").addEventListener("input", (e) => {
+    recherche = e.target.value.trim().toLowerCase();
+    visibles = 8;
+    dessiner();
+  });
+  return (listePieces, liste) => { pieces = listePieces; mouvements = liste; dessiner(); };
+}

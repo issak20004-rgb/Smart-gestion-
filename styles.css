@@ -215,3 +215,9 @@ textarea { padding: 10px 12px; }
 .puce { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; }
 .p-ENTREE { background: #38BDF8; } .p-SORTIE { background: var(--lime); } .p-RETOUR { background: var(--alerte); }
 .graphique > * + * { margin-top: 10px; }
+.g-piece { display: block; width: 100%; text-align: left; font: inherit; color: var(--blanc); background: none; border: 0; border-bottom: 1px solid var(--bordure); padding: 8px 0; cursor: pointer; overflow-wrap: anywhere; }
+.g-piece small { color: var(--gris); }
+.g-rang { display: flex; align-items: center; gap: 8px; margin-top: 3px; }
+.g-piste { flex: 1; height: 8px; }
+.g-piste i { display: block; height: 100%; border-radius: 3px; }
+.g-rang b { width: 32px; text-align: right; font-size: .8rem; }

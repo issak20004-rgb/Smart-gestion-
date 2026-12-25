@@ -11,7 +11,7 @@ Gestion des pièces de rechange et du magasin d'atelier (sans prix). PWA : HTML/
 
 ## Supabase
 1. SQL Editor : lancer `smart-gestion-etape1.sql`.
-2. SQL Editor : lancer ensuite `smart-gestion-mise-a-jour-2.sql`, puis `smart-gestion-mise-a-jour-3.sql` , `smart-gestion-mise-a-jour-4.sql` , `smart-gestion-mise-a-jour-5.sql` et `smart-gestion-mise-a-jour-6.sql`.
+2. SQL Editor : lancer ensuite `smart-gestion-mise-a-jour-2.sql`, puis `smart-gestion-mise-a-jour-3.sql` , `smart-gestion-mise-a-jour-4.sql` , `smart-gestion-mise-a-jour-5.sql` , `smart-gestion-mise-a-jour-6.sql` et `smart-gestion-mise-a-jour-7.sql`.
 3. Authentication : créer votre compte, puis **désactiver les nouvelles inscriptions**.
 4. `config.js` : URL du projet et clé **publishable** (jamais la clé secrète).
 
@@ -21,7 +21,7 @@ Gestion des pièces de rechange et du magasin d'atelier (sans prix). PWA : HTML/
 
 ## Mettre à jour
 Envoyez les nouveaux fichiers avec les mêmes noms, attendez 2 minutes, fermez et rouvrez l'application.
-Si l'ancienne version reste, changez `smart-gestion-v15` dans `sw.js` (v16, v17…).
+Si l'ancienne version reste, changez `smart-gestion-v16` dans `sw.js` (v17, v18…).
 
 ## À savoir
 - Internet est nécessaire pour lire et enregistrer les données.

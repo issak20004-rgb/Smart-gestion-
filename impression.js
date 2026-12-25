@@ -121,7 +121,7 @@ function champs(d, total) {
     stock: [["Qté disponible", p.quantite_disponible], ["Qté réservée", p.quantite_reservee],
       ["Seuil minimum", p.seuil_minimum], ["Qté du colis reçu", ou(en?.quantite)]],
     trace: (numero) => [["Lot", ou(en?.lot_numero)], ["N° d'étiquette", numero],
-      ["Étiquettes imprimées", total], ["Dernier OR", ou(so?.or_numero)],
+      ["Étiquettes imprimées", total], ["Dernier OR", ou(mouvement?.or_numero || so?.or_numero)],
       ["Immatriculation", ou(mouvement?.immatriculation || so?.immatriculation)], ["Destinataire", ou(so?.mecanicien_nom)]],
     fourn: [["Fournisseur", ou(f?.nom)], ["Téléphone", ou(f?.telephone)],
       ["Délai de livraison", f ? `${f.delai_jours} jour(s)` : "—"]],
