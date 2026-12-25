@@ -2,6 +2,7 @@
 import { initImpression, demanderImpression, esc, telechargerCsv } from "./impression.js";
 import { initRapports, chargerRapports } from "./rapports.js";
 import { initHistorique, chargerHistorique } from "./historique.js";
+import { initDefauts, chargerDefauts } from "./defauts.js";
 import { initPlanche, chargerPlanche, ajouterPlanche, demanderAjout } from "./planche.js";
 import { initAtelier, chargerAtelier } from "./atelier.js";
 
@@ -43,6 +44,7 @@ export async function recharger() {
     await chargerRapports(pieces);
     await chargerHistorique(pieces);
     await chargerPlanche(pieces);
+    await chargerDefauts(pieces);
   } catch (err) {
     $("#erreur-base").textContent = "Base inaccessible : " + err.message;
     $("#erreur-base").hidden = false;
@@ -253,6 +255,7 @@ export function initStock(client) {
   initRapports(db, recharger);
   initHistorique(db, recharger);
   initPlanche(db);
+  initDefauts(db, recharger);
   const clic = (s, f) => $(s).addEventListener("click", f);
   $("#recherche").addEventListener("input", dessinerStock);
   clic("#filtres", (e) => {
@@ -306,7 +309,7 @@ export function demarrerStock() {
   recharger();
   const plusTard = () => { clearTimeout(minuterie); minuterie = setTimeout(recharger, 300); };
   canal = db.channel("stock");
-  ["pieces", "mouvements_stock", "fournisseurs", "parametres", "inventaires"].forEach((table) =>
+  ["pieces", "mouvements_stock", "fournisseurs", "parametres", "inventaires", "pieces_defectueuses"].forEach((table) =>
     canal.on("postgres_changes", { event: "*", schema: "public", table }, plusTard));
   canal.subscribe();
 }

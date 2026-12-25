@@ -193,3 +193,13 @@ textarea { padding: 10px 12px; }
 #zone-impression .p-planche .p-compact th, #zone-impression .p-planche .p-compact td { padding: .4mm .8mm; line-height: 1.15; vertical-align: middle; }
 .p-planche .p-etiquette .p-ref.longue { font-size: 14pt; }
 .p-planche .p-etiquette .p-codes { margin: 1mm 0; }
+
+/* ---------- Pièces défectueuses ---------- */
+.case-cocher { display: flex; gap: 10px; align-items: center; color: var(--blanc); }
+.case-cocher input { width: 22px; min-height: 22px; flex: none; accent-color: var(--lime); }
+#form-defaut #def-bloc-nom label { display: block; margin-bottom: 6px; }
+#detail-defaut { display: block; }
+#detail-defaut > * + * { margin-top: 10px; }
+#def-details div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--bordure); }
+#def-details dt { color: var(--gris); }
+#def-details dd { text-align: right; overflow-wrap: anywhere; }

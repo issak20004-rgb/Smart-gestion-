@@ -136,6 +136,38 @@
         <input id="retour-recherche" type="search" placeholder="OR, plaque, destinataire, référence">
         <div id="liste-sorties" class="liste"></div>
       </section>
+      <section data-vue="defauts" hidden>
+        <h2>Pièces défectueuses</h2>
+        <p id="erreur-defauts" class="erreur" hidden></p>
+        <form id="form-defaut" class="carte">
+          <label for="def-recherche">Chercher la pièce</label>
+          <input id="def-recherche" type="search" placeholder="Référence ou désignation">
+          <select id="def-piece" aria-label="Pièce"></select>
+          <div id="def-bloc-nom"><label for="def-nom">Nom de la pièce *</label><input id="def-nom" required></div>
+          <label for="def-quantite">Quantité *</label>
+          <input id="def-quantite" type="number" min="1" step="1" inputmode="numeric" required>
+          <label for="def-defaut">Défaut constaté *</label>
+          <textarea id="def-defaut" rows="3" placeholder="Ex. : fissure, fuite, ne fonctionne pas…" required></textarea>
+          <label for="def-immat">Immatriculation (facultatif)</label>
+          <input id="def-immat" autocapitalize="characters">
+          <label for="def-or">Numéro d'OR (facultatif)</label>
+          <input id="def-or" autocapitalize="characters">
+          <label for="def-par">Remise par (facultatif)</label>
+          <input id="def-par">
+          <label for="def-emplacement">Rangée à (facultatif)</label>
+          <input id="def-emplacement" placeholder="Ex. : Bac des rebuts 2">
+          <label id="def-bloc-retirer" class="case-cocher" hidden><input id="def-retirer" type="checkbox">
+            La pièce vient de mon stock : la retirer du stock disponible</label>
+          <button type="submit" class="btn btn-primaire">Enregistrer</button>
+        </form>
+        <h2>Stock défectueux</h2>
+        <p id="def-total" class="secondaire"></p>
+        <input id="def-chercher" type="search" placeholder="Pièce, défaut, plaque, personne">
+        <select id="def-statut" aria-label="Statut"></select>
+        <div id="liste-defauts" class="liste"></div>
+        <div class="actions"><button id="btn-def-csv" class="btn btn-secondaire">CSV</button>
+          <button id="btn-def-pdf" class="btn btn-secondaire">PDF</button></div>
+      </section>
       <section data-vue="plus" hidden>
         <h2>Inventaire</h2>
         <form id="form-inventaire" class="carte">
@@ -201,6 +233,7 @@
       <button data-onglet="stock"><svg viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"/></svg>Stock</button>
       <button data-onglet="entree"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Entrée</button>
       <button data-onglet="sortie"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 21h16"/></svg>Sortie</button>
+      <button data-onglet="defauts"><svg viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 10v5M12 18h.01"/></svg>Défauts</button>
       <button data-onglet="plus"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Plus</button>
     </nav>
   </div>
@@ -289,6 +322,18 @@
       <button type="submit" class="btn btn-primaire">Voir l'aperçu</button>
       <button type="button" class="btn btn-secondaire" data-fermer>Annuler</button>
     </form>
+  </dialog>
+
+  <dialog id="dlg-defaut">
+    <div class="carte" id="detail-defaut">
+      <h2>Pièce défectueuse</h2>
+      <dl id="def-details"></dl>
+      <label for="def-nouveau-statut">Statut</label>
+      <select id="def-nouveau-statut"></select>
+      <button type="button" id="btn-def-statut" class="btn btn-primaire">Enregistrer le statut</button>
+      <button type="button" id="btn-def-supprimer" class="btn btn-danger">Supprimer</button>
+      <button type="button" class="btn btn-secondaire" data-fermer>Fermer</button>
+    </div>
   </dialog>
 
   <dialog id="dlg-planche">
