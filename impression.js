@@ -124,7 +124,7 @@ function dessiner(premier, total) {
     ["Seuil minimum", p.seuil_minimum], ["Qté du colis reçu", ou(en?.quantite)]];
   const trace = (numero) => [["Lot", ou(en?.lot_numero)], ["N° d'étiquette", numero],
     ["Étiquettes imprimées", total], ["Dernier OR", ou(so?.or_numero)],
-    ["Immatriculation", ou(so?.immatriculation)], ["Mécanicien", ou(so?.mecanicien_nom)]];
+    ["Immatriculation", ou(contexte.mouvement?.immatriculation || so?.immatriculation)], ["Mécanicien", ou(so?.mecanicien_nom)]];
   const fourn = [["Fournisseur", ou(f?.nom)], ["Téléphone", ou(f?.telephone)],
     ["Délai de livraison", f ? `${f.delai_jours} jour(s)` : "—"]];
   const bloc = codes(p);

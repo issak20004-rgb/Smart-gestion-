@@ -149,7 +149,7 @@ function dessinerEntree() {
     const p = trouver(m.piece_id);
     return `<div class="ligne" data-mvt="${m.id}"><span><strong>${esc(p?.reference_interne)}</strong> × ${m.quantite}
       <br><small>${new Date(m.created_at).toLocaleDateString("fr-FR")} · ${esc(m.fournisseurs?.nom || "Sans fournisseur")}
-      ${m.lot_numero ? "· Lot " + esc(m.lot_numero) : ""}</small></span>
+      ${m.lot_numero ? "· Lot " + esc(m.lot_numero) : ""} ${m.immatriculation ? "· " + esc(m.immatriculation) : ""}</small></span>
       <button class="btn btn-secondaire petit" data-reimprimer="${m.id}">Réimprimer</button></div>`;
   }).join("") || `<p class="secondaire">Aucune entrée.</p>`;
 }
@@ -163,6 +163,7 @@ async function validerEntree(e) {
     p_quantite: Number($("#entree-quantite").value),
     p_lot_numero: $("#entree-lot").value,
     p_fournisseur_id: $("#entree-fournisseur").value || null,
+    p_immatriculation: $("#entree-immat").value,
   });
   bouton.disabled = false;
   if (error) return alert(error.message);

@@ -1,5 +1,5 @@
 // Service worker : réseau d'abord, cache en secours (pour ouvrir l'appli hors ligne)
-const CACHE = "smart-gestion-v8";
+const CACHE = "smart-gestion-v9";
 const FICHIERS = ["./", "./index.html", "./styles.css", "./app.js", "./stock.js", "./atelier.js", "./rapports.js", "./historique.js", "./impression.js", "./config.js",
   "./manifest.json", "./assets/logo.png", "./assets/icon-192.png"];
 
