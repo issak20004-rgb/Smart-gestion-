@@ -204,12 +204,13 @@ async function exporter(nom, format) {
 
 // ---------- Journal d'audit ----------
 const ACTIONS = { AJUSTEMENT_STOCK: "Ajustement de stock", SUPPRESSION: "Suppression",
-  REIMPRESSION: "Réimpression", ARCHIVAGE: "Archivage", REACTIVATION: "Réactivation" };
+  REIMPRESSION: "Réimpression", ARCHIVAGE: "Archivage", REACTIVATION: "Réactivation", HISTORIQUE_SUPPRIME: "Historique supprimé" };
 
 function detail(j) {
   const d = j.details_json || {};
   const nom = d.reference || d.reference_interne || d.nom || d.libelle || trouver(j.enregistrement_id).reference_interne || "";
   const suite = j.action === "AJUSTEMENT_STOCK" ? `${d.avant} → ${d.apres}${d.inventaire ? " (" + d.inventaire + ")" : ""}`
+    : j.action === "HISTORIQUE_SUPPRIME" ? `${d.mouvements} mouvement(s) effacé(s)`
     : j.action === "REIMPRESSION" ? `${d.copies} copie(s), ${d.mode}` : j.table_cible;
   return `${nom} : ${suite}`;
 }

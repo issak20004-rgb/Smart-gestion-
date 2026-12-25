@@ -259,6 +259,16 @@
     </div>
   </dialog>
 
+  <dialog id="dlg-effacer">
+    <form id="form-effacer" class="carte">
+      <h2>Supprimer l'historique</h2>
+      <p>Pièce <strong id="effacer-ref"></strong> : ses entrées, sorties, retours et impressions seront effacés <strong>définitivement</strong>. Le stock ne change pas.</p>
+      <label>Votre mot de passe de connexion<input id="effacer-mdp" type="password" autocomplete="current-password" required></label>
+      <button type="submit" class="btn btn-danger">Supprimer définitivement</button>
+      <button type="button" class="btn btn-secondaire" data-fermer>Annuler</button>
+    </form>
+  </dialog>
+
   <dialog id="dlg-impression">
     <form id="form-impression" class="carte">
       <h2>Imprimer</h2>

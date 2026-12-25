@@ -2,7 +2,7 @@
 import { esc } from "./impression.js";
 
 const $ = (s) => document.querySelector(s);
-let db, pieces = [], mouvements = [], filtre = "", visibles = 15;
+let db, rafraichir, aEffacer = null, pieces = [], mouvements = [], filtre = "", visibles = 15;
 
 const NOMS = { ENTREE: "Entrée", SORTIE: "Sortie", RETOUR: "Retour", AJUSTEMENT: "Ajustement" };
 const trouver = (id) => pieces.find((p) => p.id === id);
@@ -99,11 +99,30 @@ async function detailPiece(id) {
   const p = trouvees[0];
   if (!p) return montrer("Pièce supprimée", `<p>Cette pièce n'existe plus.</p>`);
   montrer(p.reference_interne, blocPiece(p) + `<h3>Son historique</h3><div class="liste">${
-    liste.map(ligne).join("") || `<p class="secondaire">Aucun mouvement.</p>`}</div>`);
+    liste.map(ligne).join("") || `<p class="secondaire">Aucun mouvement.</p>`}</div>`
+    + (liste.length ? `<button type="button" class="btn btn-danger" data-effacer="${p.id}"
+      data-ref="${esc(p.reference_interne)}">Supprimer l'historique de cette pièce</button>` : ""));
 }
 
-export function initHistorique(client) {
+async function effacer(e) {
+  e.preventDefault();
+  const bouton = e.submitter;
+  bouton.disabled = true;
+  const { data, error } = await db.rpc("supprimer_historique",
+    { p_piece_id: aEffacer, p_mot_de_passe: $("#effacer-mdp").value });
+  bouton.disabled = false;
+  $("#effacer-mdp").value = "";
+  if (error) return alert(error.message);
+  $("#dlg-effacer").close();
+  $("#dlg-detail").close();
+  await rafraichir();
+  alert(`Historique supprimé : ${data} mouvement(s).`);
+}
+
+export function initHistorique(client, recharger) {
   db = client;
+  rafraichir = recharger;
+  $("#form-effacer").addEventListener("submit", effacer);
   $("#histo-recherche").addEventListener("input", () => { visibles = 15; dessiner(); });
   $("#btn-histo-plus").addEventListener("click", () => { visibles += 15; dessiner(); });
   $("#histo-filtres").addEventListener("click", (e) => {
@@ -116,6 +135,13 @@ export function initHistorique(client) {
   // un seul écouteur pour toutes les listes de l'application
   document.addEventListener("click", (e) => {
     if (e.target.closest("[data-retour], [data-reimprimer]")) return;
+    const x = e.target.closest("[data-effacer]");
+    if (x) {
+      aEffacer = x.dataset.effacer;
+      $("#form-effacer").reset();
+      $("#effacer-ref").textContent = x.dataset.ref;
+      return $("#dlg-effacer").showModal();
+    }
     const m = e.target.closest("[data-mvt]"), p = e.target.closest("[data-fiche]");
     const action = m ? detailMouvement(m.dataset.mvt) : p ? detailPiece(p.dataset.fiche) : null;
     action?.catch((err) => alert("Impossible d'afficher les détails : " + err.message));

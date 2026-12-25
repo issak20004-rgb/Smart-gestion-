@@ -242,7 +242,7 @@ export function initStock(client) {
   initImpression(db);
   initAtelier(db, recharger);
   initRapports(db, recharger);
-  initHistorique(db);
+  initHistorique(db, recharger);
   const clic = (s, f) => $(s).addEventListener("click", f);
   $("#recherche").addEventListener("input", dessinerStock);
   clic("#filtres", (e) => {

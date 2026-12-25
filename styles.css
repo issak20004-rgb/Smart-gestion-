@@ -172,3 +172,4 @@ textarea { padding: 10px 12px; }
 #detail-corps dt { color: var(--gris); }
 #detail-corps dd { text-align: right; overflow-wrap: anywhere; }
 #detail-corps > .btn { margin-top: 14px; }
+.btn-danger { background: var(--fond-rupture); color: var(--rupture); border-color: var(--rupture); }
