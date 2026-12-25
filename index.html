@@ -48,6 +48,14 @@
         <div class="tuiles">
           <div><b id="kpi-entrees">0</b>Entrées</div><div><b id="kpi-sorties">0</b>Sorties</div><div><b id="kpi-retours">0</b>Retours</div>
         </div>
+        <h2>Historique des activités</h2>
+        <input id="histo-recherche" type="search" placeholder="Pièce, plaque, OR, mécanicien, motif">
+        <div id="histo-filtres" class="filtres">
+          <button data-type="" class="actif">Tout</button><button data-type="ENTREE">Entrées</button>
+          <button data-type="SORTIE">Sorties</button><button data-type="RETOUR">Retours</button>
+        </div>
+        <div id="liste-historique" class="liste"></div>
+        <button id="btn-histo-plus" class="btn btn-secondaire" hidden>Voir plus</button>
         <h2 id="titre-rotation">Forte rotation</h2>
         <div id="liste-rotation" class="liste"></div>
         <h2 id="titre-dormantes">Pièces dormantes</h2>
@@ -205,6 +213,7 @@
       <label>Quantité réservée<input name="quantite_reservee" type="number" min="0" step="1" inputmode="numeric" value="0" required></label>
       <label>Seuil minimum<input name="seuil_minimum" type="number" min="0" step="1" inputmode="numeric" value="0" required></label>
       <p id="infos-piece" class="secondaire"></p>
+      <button type="button" id="btn-voir-piece" class="btn btn-secondaire">Voir les détails et l'historique</button>
       <button type="submit" class="btn btn-primaire">Enregistrer</button>
       <div id="actions-piece" class="actions">
         <button type="button" id="btn-reimprimer-piece" class="btn btn-secondaire">Réimprimer</button>
@@ -236,9 +245,18 @@
       <label>Motif *<select id="retour-motif" required>
         <option value="">Choisir un motif</option><option>Erreur commande</option>
         <option>Non conforme</option><option>Intervention annulée</option></select></label>
+      <label>Explication (facultative)<textarea id="retour-commentaire" rows="3" placeholder="Ex. : mauvais modèle, pièce fissurée…"></textarea></label>
       <button type="submit" class="btn btn-primaire">Valider le retour</button>
       <button type="button" class="btn btn-secondaire" data-fermer>Annuler</button>
     </form>
+  </dialog>
+
+  <dialog id="dlg-detail">
+    <div class="carte">
+      <h2 id="detail-titre"></h2>
+      <div id="detail-corps"></div>
+      <button type="button" class="btn btn-primaire" data-fermer>Fermer</button>
+    </div>
   </dialog>
 
   <dialog id="dlg-impression">

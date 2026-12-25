@@ -11,8 +11,9 @@ Gestion des pièces de rechange et du magasin d'atelier (sans prix). PWA : HTML/
 
 ## Supabase
 1. SQL Editor : lancer `smart-gestion-etape1.sql`.
-2. Authentication : créer votre compte, puis **désactiver les nouvelles inscriptions**.
-3. `config.js` : URL du projet et clé **publishable** (jamais la clé secrète).
+2. SQL Editor : lancer ensuite `smart-gestion-mise-a-jour-2.sql`.
+3. Authentication : créer votre compte, puis **désactiver les nouvelles inscriptions**.
+4. `config.js` : URL du projet et clé **publishable** (jamais la clé secrète).
 
 ## Installer sur le téléphone
 - Android (Chrome) : menu > **Installer l'application**.
@@ -20,7 +21,7 @@ Gestion des pièces de rechange et du magasin d'atelier (sans prix). PWA : HTML/
 
 ## Mettre à jour
 Envoyez les nouveaux fichiers avec les mêmes noms, attendez 2 minutes, fermez et rouvrez l'application.
-Si l'ancienne version reste, changez `smart-gestion-v6` dans `sw.js` (v7, v8…).
+Si l'ancienne version reste, changez `smart-gestion-v7` dans `sw.js` (v8, v9…).
 
 ## À savoir
 - Internet est nécessaire pour lire et enregistrer les données.
@@ -35,5 +36,6 @@ Si l'ancienne version reste, changez `smart-gestion-v6` dans `sw.js` (v7, v8…)
 | `stock.js` | Stock, entrées, fournisseurs, liste de courses |
 | `atelier.js` | Sorties, retours, tableau de bord |
 | `rapports.js` | Inventaire, exports, journal |
+| `historique.js` | Historique cliquable et détails |
 | `impression.js` | Fiches, étiquettes, aperçu et CSV |
 | `config.js`, `manifest.json`, `sw.js`, `assets/` | Réglages, installation, cache, logos |

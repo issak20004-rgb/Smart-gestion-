@@ -161,3 +161,14 @@ details.carte { display: block; }
 .p-rapport p { margin: 2mm 0; }
 .p-rapport thead { display: table-header-group; }
 .p-rapport tr { break-inside: avoid; }
+
+/* ---------- Historique et détails ---------- */
+[data-mvt], [data-fiche] { cursor: pointer; }
+textarea { padding: 10px 12px; }
+#dlg-detail .carte { display: block; }
+#dlg-detail .carte > * + * { margin-top: 10px; }
+#detail-corps h3 { font-size: 1rem; color: var(--lime); margin: 14px 0 6px; }
+#detail-corps dl div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--bordure); }
+#detail-corps dt { color: var(--gris); }
+#detail-corps dd { text-align: right; overflow-wrap: anywhere; }
+#detail-corps > .btn { margin-top: 14px; }

@@ -111,11 +111,11 @@ function dessinerHistorique() {
   });
   $("#liste-sorties").innerHTML = liste.slice(0, 30).map((s) => {
     const p = trouver(s.piece_id), reste = restant(s);
-    return `<div class="ligne"><span><strong>${esc(p?.reference_interne)}</strong> × ${s.quantite}
+    return `<div class="ligne" data-mvt="${s.id}"><span><strong>${esc(p?.reference_interne)}</strong> × ${s.quantite}
       ${reste < s.quantite ? `<small>(retourné : ${s.quantite - reste})</small>` : ""}
       <br><small>${dateFr(s.created_at)} · ${esc([s.or_numero, s.immatriculation].filter(Boolean).join(" / "))}
       · ${esc(s.mecanicien_nom)}</small></span>
-      ${reste > 0 ? `<button class="btn btn-secondaire petit" data-retour="${s.id}">Retour</button>` : ""}</div>`;
+      ${reste > 0 && !p?.supprime_le ? `<button class="btn btn-secondaire petit" data-retour="${s.id}">Retour</button>` : ""}</div>`;
   }).join("") || `<p class="secondaire">Aucune sortie.</p>`;
 }
 
@@ -134,7 +134,8 @@ async function validerRetour(e) {
   const bouton = e.submitter;
   bouton.disabled = true;
   const { error } = await db.rpc("enregistrer_retour", { p_sortie_id: retourSur.id,
-    p_quantite: Number($("#retour-quantite").value), p_motif: $("#retour-motif").value });
+    p_quantite: Number($("#retour-quantite").value), p_motif: $("#retour-motif").value,
+    p_commentaire: $("#retour-commentaire").value });
   bouton.disabled = false;
   if (error) return alert(error.message);
   $("#dlg-retour").close();
@@ -173,7 +174,7 @@ function dessinerTableau() {
   $("#titre-rotation").textContent = `Forte rotation (${joursRotation} jours)`;
   $("#liste-rotation").innerHTML = forte.map(([id, n], i) => {
     const p = trouver(id);
-    return `<div class="ligne ok"><span><strong>${i + 1}. ${esc(p.reference_interne)}</strong><br>${esc(p.designation)}</span>
+    return `<div class="ligne ok" data-fiche="${p.id}"><span><strong>${i + 1}. ${esc(p.reference_interne)}</strong><br>${esc(p.designation)}</span>
       <span class="droite"><b>${n}</b><br><small>sortie(s)</small></span></div>`;
   }).join("") || `<p class="secondaire">Aucune sortie sur la période.</p>`;
 
@@ -182,7 +183,7 @@ function dessinerTableau() {
   const dormantes = actives.filter((p) => !sorties_.has(p.id) && Date.parse(p.created_at) < limite);
   $("#titre-dormantes").textContent = `Pièces dormantes (${joursDormant} jours) : ${dormantes.length}`;
   $("#liste-dormantes").innerHTML = dormantes.slice(0, 50).map((p) =>
-    `<div class="ligne dormant"><span><strong>${esc(p.reference_interne)}</strong><br>${esc(p.designation)}</span>
+    `<div class="ligne dormant" data-fiche="${p.id}"><span><strong>${esc(p.reference_interne)}</strong><br>${esc(p.designation)}</span>
       <span class="droite"><b>${p.quantite_disponible}</b><br><small>en stock</small></span></div>`).join("")
     || `<p class="secondaire">Aucune pièce dormante.</p>`;
 }

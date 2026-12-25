@@ -162,10 +162,10 @@ const RAPPORTS = {
   },
   mouvements: async () => ({
     titre: "Historique des mouvements",
-    colonnes: ["Date", "Type", "Référence", "Qté", "OR", "Immatriculation", "Mécanicien", "Lot", "Motif"],
+    colonnes: ["Date", "Type", "Référence", "Qté", "OR", "Immatriculation", "Mécanicien", "Lot", "Motif", "Explication"],
     lignes: (await mouvementsPeriode()).map((m) => [dateFr(m.created_at), m.type,
       trouver(m.piece_id).reference_interne, m.type === "AJUSTEMENT" ? signe(m.quantite) : m.quantite,
-      m.or_numero, m.immatriculation, m.mecanicien_nom, m.lot_numero, m.motif]),
+      m.or_numero, m.immatriculation, m.mecanicien_nom, m.lot_numero, m.motif, m.commentaire]),
   }),
   inventaire: async () => {
     await enregistrements;
@@ -217,7 +217,7 @@ function detail(j) {
 async function chargerJournal() {
   const { data, error } = await db.from("journal_audit").select("*").order("created_at", { ascending: false }).limit(100);
   if (error) return alert(error.message);
-  $("#liste-journal").innerHTML = data.map((j) => `<div class="ligne"><span>
+  $("#liste-journal").innerHTML = data.map((j) => `<div class="ligne" ${j.table_cible === "pieces" ? `data-fiche="${j.enregistrement_id}"` : ""}><span>
     <strong>${ACTIONS[j.action] || esc(j.action)}</strong><br><small>${dateFr(j.created_at)} · ${esc(detail(j))}</small></span></div>`).join("")
     || `<p class="secondaire">Journal vide.</p>`;
 }

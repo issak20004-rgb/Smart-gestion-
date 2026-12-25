@@ -1,6 +1,7 @@
 // Stock temps réel, bon d'entrée, fournisseurs, liste de courses
 import { initImpression, demanderImpression, esc, telechargerCsv } from "./impression.js";
 import { initRapports, chargerRapports } from "./rapports.js";
+import { initHistorique, chargerHistorique } from "./historique.js";
 import { initAtelier, chargerAtelier } from "./atelier.js";
 
 const $ = (s) => document.querySelector(s);
@@ -32,11 +33,14 @@ export async function recharger() {
         .order("created_at", { ascending: false }).limit(20),
     ]);
     if (e.error) throw new Error(e.error.message);
-    pieces = p; fournisseurs = f; entrees = e.data;
+    // une pièce supprimée n'est plus active (son historique reste consultable)
+    pieces = p.map((x) => (x.supprime_le ? { ...x, actif: false } : x));
+    fournisseurs = f.filter((x) => !x.supprime_le); entrees = e.data;
     $("#erreur-base").hidden = true;
     dessinerStock(); dessinerEntree(); dessinerFournisseurs(); dessinerCourses();
     await chargerAtelier(pieces);
     await chargerRapports(pieces);
+    await chargerHistorique(pieces);
   } catch (err) {
     $("#erreur-base").textContent = "Base inaccessible : " + err.message;
     $("#erreur-base").hidden = false;
@@ -47,7 +51,7 @@ export async function recharger() {
 function dessinerStock() {
   const q = $("#recherche").value.trim().toLowerCase();
   const liste = pieces.filter((p) =>
-    (filtre === "archive" ? !p.actif : p.actif && (filtre === "tous" || etat(p) === filtre
+    (filtre === "archive" ? !p.actif && !p.supprime_le : p.actif && (filtre === "tous" || etat(p) === filtre
       || (filtre === "alerte" && etat(p) === "rupture"))) &&
     [p.reference_interne, p.reference_oem, p.designation, p.categorie, p.emplacement]
       .join(" ").toLowerCase().includes(q));
@@ -68,6 +72,8 @@ function ouvrirPiece(p = null) {
   $("#infos-piece").textContent = p
     ? `Code-barres : ${p.code_barre} · Étiquettes imprimées : ${p.nb_etiquettes_imprimees}` : "";
   $("#actions-piece").hidden = !p;
+  $("#btn-voir-piece").hidden = !p;
+  if (p) $("#btn-voir-piece").dataset.fiche = p.id;
   $("#btn-archiver").textContent = p && !p.actif ? "Réactiver" : "Archiver";
   verifierDoublon();
   $("#dlg-piece").showModal();
@@ -75,7 +81,7 @@ function ouvrirPiece(p = null) {
 
 function verifierDoublon() {
   const ref = $("#form-piece").elements.reference_interne.value.trim().toUpperCase();
-  const double = pieces.some((p) => p.reference_interne === ref && p.id !== enEdition?.id);
+  const double = pieces.some((p) => p.reference_interne === ref && !p.supprime_le && p.id !== enEdition?.id);
   $("#doublon").hidden = !double;
   return double;
 }
@@ -115,12 +121,10 @@ async function archiver() {
 }
 
 async function supprimer() {
-  if (!confirm(`Supprimer définitivement ${enEdition.reference_interne} ?`)) return;
-  const { error } = await db.from("pieces").delete().eq("id", enEdition.id);
-  if (error) {
-    return alert(error.code === "23503"
-      ? "Cette pièce a un historique : utilisez « Archiver »." : error.message);
-  }
+  const reste = enEdition.quantite_disponible;
+  if (!confirm(`Supprimer ${enEdition.reference_interne} ?${reste ? ` Il en reste ${reste} en stock.` : ""} L'historique sera conservé.`)) return;
+  const { error } = await db.rpc("supprimer_piece", { p_piece_id: enEdition.id });
+  if (error) return alert(error.message);
   $("#dlg-piece").close();
   recharger();
 }
@@ -143,7 +147,7 @@ function dessinerEntree() {
   options($("#entree-fournisseur"), fournisseurs, "Sans fournisseur", (f) => f.nom);
   $("#historique-entrees").innerHTML = entrees.map((m) => {
     const p = trouver(m.piece_id);
-    return `<div class="ligne"><span><strong>${esc(p?.reference_interne)}</strong> × ${m.quantite}
+    return `<div class="ligne" data-mvt="${m.id}"><span><strong>${esc(p?.reference_interne)}</strong> × ${m.quantite}
       <br><small>${new Date(m.created_at).toLocaleDateString("fr-FR")} · ${esc(m.fournisseurs?.nom || "Sans fournisseur")}
       ${m.lot_numero ? "· Lot " + esc(m.lot_numero) : ""}</small></span>
       <button class="btn btn-secondaire petit" data-reimprimer="${m.id}">Réimprimer</button></div>`;
@@ -203,9 +207,8 @@ async function enregistrerFournisseur(e) {
 
 async function supprimerFournisseur() {
   if (!confirm("Supprimer ce fournisseur ?")) return;
-  const { error } = await db.from("fournisseurs").delete().eq("id", fournEnEdition.id);
-  if (error) return alert(error.code === "23503"
-    ? "Impossible : ce fournisseur a des livraisons enregistrées." : error.message);
+  const { error } = await db.rpc("supprimer_fournisseur", { p_fournisseur_id: fournEnEdition.id });
+  if (error) return alert(error.message);
   $("#dlg-fournisseur").close();
   recharger();
 }
@@ -239,6 +242,7 @@ export function initStock(client) {
   initImpression(db);
   initAtelier(db, recharger);
   initRapports(db, recharger);
+  initHistorique(db);
   const clic = (s, f) => $(s).addEventListener("click", f);
   $("#recherche").addEventListener("input", dessinerStock);
   clic("#filtres", (e) => {

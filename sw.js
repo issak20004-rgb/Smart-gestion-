@@ -1,6 +1,6 @@
 // Service worker : réseau d'abord, cache en secours (pour ouvrir l'appli hors ligne)
-const CACHE = "smart-gestion-v6";
-const FICHIERS = ["./", "./index.html", "./styles.css", "./app.js", "./stock.js", "./atelier.js", "./rapports.js", "./impression.js", "./config.js",
+const CACHE = "smart-gestion-v7";
+const FICHIERS = ["./", "./index.html", "./styles.css", "./app.js", "./stock.js", "./atelier.js", "./rapports.js", "./historique.js", "./impression.js", "./config.js",
   "./manifest.json", "./assets/logo.png", "./assets/icon-192.png"];
 
 self.addEventListener("install", (e) => {
