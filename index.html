@@ -39,7 +39,25 @@
     <main class="contenu">
       <section data-vue="tableau">
         <h2>Tableau de bord</h2>
-        <div class="carte">Indicateurs et rotation : étape 4.</div>
+        <div id="tuiles" class="tuiles">
+          <button data-voir="tous"><b id="kpi-refs">0</b>Références</button>
+          <button data-voir="alerte" class="t-alerte"><b id="kpi-alerte">0</b>En alerte</button>
+          <button data-voir="rupture" class="t-rupture"><b id="kpi-rupture">0</b>Ruptures</button>
+        </div>
+        <h2>Aujourd'hui</h2>
+        <div class="tuiles">
+          <div><b id="kpi-entrees">0</b>Entrées</div><div><b id="kpi-sorties">0</b>Sorties</div><div><b id="kpi-retours">0</b>Retours</div>
+        </div>
+        <h2 id="titre-rotation">Forte rotation</h2>
+        <div id="liste-rotation" class="liste"></div>
+        <h2 id="titre-dormantes">Pièces dormantes</h2>
+        <div id="liste-dormantes" class="liste"></div>
+        <div class="carte">
+          <label for="jours-rotation">Période de rotation (jours)</label>
+          <input id="jours-rotation" type="number" min="1" max="730" inputmode="numeric">
+          <label for="jours-dormant">Dormante sans sortie depuis (jours)</label>
+          <input id="jours-dormant" type="number" min="1" max="730" inputmode="numeric">
+        </div>
       </section>
       <section data-vue="stock" hidden>
         <h2>Stock</h2>
@@ -76,8 +94,33 @@
         <div id="historique-entrees" class="liste"></div>
       </section>
       <section data-vue="sortie" hidden>
-        <h2>Sortie et retour</h2>
-        <div class="carte">Formulaires : étape 4.</div>
+        <h2>Sortie de pièce</h2>
+        <form id="form-sortie" class="carte">
+          <label for="sortie-recherche">Chercher la pièce</label>
+          <input id="sortie-recherche" type="search" placeholder="Référence ou désignation">
+          <select id="sortie-piece" aria-label="Pièce"></select>
+          <p id="sortie-dispo" class="secondaire"></p>
+          <label for="sortie-quantite">Quantité *</label>
+          <input id="sortie-quantite" type="number" min="1" step="1" inputmode="numeric">
+          <label for="sortie-or">Numéro d'OR (ou immatriculation)</label>
+          <input id="sortie-or" autocapitalize="characters">
+          <label for="sortie-immat">Immatriculation</label>
+          <input id="sortie-immat" autocapitalize="characters">
+          <label for="sortie-meca">Mécanicien *</label>
+          <input id="sortie-meca" list="liste-mecaniciens">
+          <datalist id="liste-mecaniciens"></datalist>
+          <p id="sortie-blocage" class="secondaire"></p>
+          <button type="submit" id="btn-sortie" class="btn btn-primaire" disabled>Valider la sortie</button>
+        </form>
+        <p id="sortie-succes" class="carte" hidden></p>
+        <details class="carte">
+          <summary>Liste des mécaniciens</summary>
+          <textarea id="mecaniciens" rows="5" placeholder="Un nom par ligne" aria-label="Mécaniciens"></textarea>
+          <button type="button" id="btn-mecaniciens" class="btn btn-secondaire">Enregistrer la liste</button>
+        </details>
+        <h2>Sorties et retours</h2>
+        <input id="retour-recherche" type="search" placeholder="OR, plaque, mécanicien, référence">
+        <div id="liste-sorties" class="liste"></div>
       </section>
       <section data-vue="plus" hidden>
         <h2>Liste de courses</h2>
@@ -139,6 +182,19 @@
       <label>Délai (jours)<input name="delai_jours" type="number" min="0" step="1" inputmode="numeric" value="0" required></label>
       <button type="submit" class="btn btn-primaire">Enregistrer</button>
       <button type="button" id="btn-suppr-fournisseur" class="btn btn-secondaire">Supprimer</button>
+      <button type="button" class="btn btn-secondaire" data-fermer>Annuler</button>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-retour">
+    <form id="form-retour" class="carte">
+      <h2>Retour de pièce</h2>
+      <p id="retour-info" class="secondaire"></p>
+      <label>Quantité retournée<input id="retour-quantite" type="number" min="1" step="1" inputmode="numeric" required></label>
+      <label>Motif *<select id="retour-motif" required>
+        <option value="">Choisir un motif</option><option>Erreur commande</option>
+        <option>Non conforme</option><option>Intervention annulée</option></select></label>
+      <button type="submit" class="btn btn-primaire">Valider le retour</button>
       <button type="button" class="btn btn-secondaire" data-fermer>Annuler</button>
     </form>
   </dialog>

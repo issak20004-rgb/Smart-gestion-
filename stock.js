@@ -1,5 +1,6 @@
 // Stock temps réel, bon d'entrée, fournisseurs, liste de courses
 import { initImpression, demanderImpression, esc } from "./impression.js";
+import { initAtelier, chargerAtelier } from "./atelier.js";
 
 const $ = (s) => document.querySelector(s);
 let db, canal, minuterie, apresCreation;
@@ -33,6 +34,7 @@ export async function recharger() {
     pieces = p; fournisseurs = f; entrees = e.data;
     $("#erreur-base").hidden = true;
     dessinerStock(); dessinerEntree(); dessinerFournisseurs(); dessinerCourses();
+    await chargerAtelier(pieces);
   } catch (err) {
     $("#erreur-base").textContent = "Base inaccessible : " + err.message;
     $("#erreur-base").hidden = false;
@@ -243,6 +245,7 @@ function exporterCsv() {
 export function initStock(client) {
   db = client;
   initImpression(db);
+  initAtelier(db, recharger);
   const clic = (s, f) => $(s).addEventListener("click", f);
   $("#recherche").addEventListener("input", dessinerStock);
   clic("#filtres", (e) => {
@@ -294,7 +297,7 @@ export function demarrerStock() {
   recharger();
   const plusTard = () => { clearTimeout(minuterie); minuterie = setTimeout(recharger, 300); };
   canal = db.channel("stock");
-  ["pieces", "mouvements_stock", "fournisseurs"].forEach((table) =>
+  ["pieces", "mouvements_stock", "fournisseurs", "parametres"].forEach((table) =>
     canal.on("postgres_changes", { event: "*", schema: "public", table }, plusTard));
   canal.subscribe();
 }

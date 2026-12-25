@@ -141,3 +141,14 @@ body.mode-apercu #zone-impression { display: block; margin: 8px; }
   .thermique .p-etiquette { margin: 0; border: 0; break-after: page; }
   #zone-impression > :last-child { break-after: auto; }
 }
+
+/* ---------- Étape 4 ---------- */
+.tuiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tuiles > * { background: var(--carte); border: 1px solid var(--bordure); border-radius: 14px; padding: 12px 4px;
+  color: var(--gris); font: inherit; font-size: .8rem; text-align: center; }
+.tuiles b { display: block; font-size: 1.8rem; color: #fff; }
+.tuiles .t-alerte b { color: var(--alerte); }
+.tuiles .t-rupture b { color: var(--rupture); }
+.ligne.dormant { border-left-color: var(--dormant); }
+summary { cursor: pointer; min-height: 32px; }
+details.carte textarea { margin: 10px 0; padding: 10px 12px; }
