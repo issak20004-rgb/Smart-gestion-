@@ -6,6 +6,32 @@ export const esc = (v) => String(v ?? "").replace(/[&<>"']/g,
 const ou = (v) => (v === null || v === undefined || v === "" ? "—" : esc(v));
 const dateFr = (d) => new Date(d).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" });
 
+// Affiche un rapport dans le même aperçu (sans compteur d'étiquettes)
+export function apercuRapport(html) {
+  contexte = { enregistre: true };
+  const zone = $("#zone-impression");
+  zone.className = "a4";
+  zone.style.zoom = 1;
+  zone.innerHTML = html;
+  $("#style-page").textContent = "@page { size: A4; margin: 8mm; }";
+  document.body.classList.add("mode-apercu");
+  ajusterZoom();
+  window.scrollTo(0, 0);
+}
+
+export function telechargerCsv(nom, lignes) {
+  const cellule = (v) => {
+    let t = String(v ?? "");
+    if (/^[=+\-@]/.test(t) && !/^[+-]?\d+$/.test(t)) t = "'" + t;   // pas de formule dans Excel
+    return `"${t.replace(/"/g, '""')}"`;
+  };
+  const texte = "\ufeff" + lignes.map((l) => l.map(cellule).join(";")).join("\r\n");
+  const lien = document.createElement("a");
+  lien.href = URL.createObjectURL(new Blob([texte], { type: "text/csv;charset=utf-8" }));
+  lien.download = nom;
+  lien.click();
+}
+
 export function initImpression(client) {
   db = client;
   dialogue = $("#dlg-impression");

@@ -1,5 +1,6 @@
 // Stock temps réel, bon d'entrée, fournisseurs, liste de courses
-import { initImpression, demanderImpression, esc } from "./impression.js";
+import { initImpression, demanderImpression, esc, telechargerCsv } from "./impression.js";
+import { initRapports, chargerRapports } from "./rapports.js";
 import { initAtelier, chargerAtelier } from "./atelier.js";
 
 const $ = (s) => document.querySelector(s);
@@ -35,6 +36,7 @@ export async function recharger() {
     $("#erreur-base").hidden = true;
     dessinerStock(); dessinerEntree(); dessinerFournisseurs(); dessinerCourses();
     await chargerAtelier(pieces);
+    await chargerRapports(pieces);
   } catch (err) {
     $("#erreur-base").textContent = "Base inaccessible : " + err.message;
     $("#erreur-base").hidden = false;
@@ -225,20 +227,10 @@ function partagerWhatsApp() {
 }
 
 function exporterCsv() {
-  const cellule = (v) => {
-    let t = String(v ?? "");
-    if (/^[=+\-@]/.test(t)) t = "'" + t;   // empêche Excel d'exécuter une formule
-    return `"${t.replace(/"/g, '""')}"`;
-  };
-  const lignes = [["Smart gestion : liste de courses"],
+  telechargerCsv("smart-gestion-courses.csv", [["Smart gestion : liste de courses"],
     ["Référence", "Référence OEM", "Désignation", "Disponible", "Seuil"],
     ...aCommander().map((p) => [p.reference_interne, p.reference_oem, p.designation,
-      p.quantite_disponible, p.seuil_minimum])];
-  const lien = document.createElement("a");
-  lien.href = URL.createObjectURL(new Blob(["\ufeff" + lignes.map((l) => l.map(cellule).join(";")).join("\r\n")],
-    { type: "text/csv;charset=utf-8" }));
-  lien.download = "smart-gestion-courses.csv";
-  lien.click();
+      p.quantite_disponible, p.seuil_minimum])]);
 }
 
 // ---------- Démarrage ----------
@@ -246,6 +238,7 @@ export function initStock(client) {
   db = client;
   initImpression(db);
   initAtelier(db, recharger);
+  initRapports(db, recharger);
   const clic = (s, f) => $(s).addEventListener("click", f);
   $("#recherche").addEventListener("input", dessinerStock);
   clic("#filtres", (e) => {
@@ -297,7 +290,7 @@ export function demarrerStock() {
   recharger();
   const plusTard = () => { clearTimeout(minuterie); minuterie = setTimeout(recharger, 300); };
   canal = db.channel("stock");
-  ["pieces", "mouvements_stock", "fournisseurs", "parametres"].forEach((table) =>
+  ["pieces", "mouvements_stock", "fournisseurs", "parametres", "inventaires"].forEach((table) =>
     canal.on("postgres_changes", { event: "*", schema: "public", table }, plusTard));
   canal.subscribe();
 }

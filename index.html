@@ -123,6 +123,49 @@
         <div id="liste-sorties" class="liste"></div>
       </section>
       <section data-vue="plus" hidden>
+        <h2>Inventaire</h2>
+        <form id="form-inventaire" class="carte">
+          <label for="inv-libelle">Nouvel inventaire</label>
+          <input id="inv-libelle" placeholder="Ex. : Rayon B, décembre" required>
+          <button type="submit" class="btn btn-primaire">Commencer</button>
+        </form>
+        <div id="liste-inventaires" class="liste"></div>
+        <div id="inventaire-ouvert" class="carte" hidden>
+          <h2 id="inv-titre"></h2>
+          <select id="inv-rayon" aria-label="Rayon"></select>
+          <input id="inv-recherche" type="search" placeholder="Chercher une pièce">
+          <p class="secondaire">Saisissez la quantité comptée : elle est enregistrée automatiquement.</p>
+          <div id="inv-lignes" class="liste"></div>
+          <button id="btn-inv-valider" class="btn btn-primaire">Valider l'inventaire</button>
+          <div class="actions"><button class="btn btn-secondaire" data-rapport="inventaire" data-format="csv">CSV</button>
+            <button class="btn btn-secondaire" data-rapport="inventaire" data-format="pdf">PDF</button></div>
+          <button id="btn-inv-supprimer" class="btn btn-secondaire">Supprimer le brouillon</button>
+          <button id="btn-inv-fermer" class="btn btn-secondaire">Fermer</button>
+        </div>
+
+        <h2>Rapports</h2>
+        <div class="carte">
+          <strong>État des stocks</strong>
+          <div class="actions"><button class="btn btn-secondaire" data-rapport="stock" data-format="csv">CSV</button>
+            <button class="btn btn-secondaire" data-rapport="stock" data-format="pdf">PDF</button></div>
+        </div>
+        <div class="carte">
+          <label>Du<input id="rap-du" type="date"></label>
+          <label>Au<input id="rap-au" type="date"></label>
+          <strong>Historique des mouvements</strong>
+          <div class="actions"><button class="btn btn-secondaire" data-rapport="mouvements" data-format="csv">CSV</button>
+            <button class="btn btn-secondaire" data-rapport="mouvements" data-format="pdf">PDF</button></div>
+          <strong>Consommation par véhicule / OR</strong>
+          <input id="rap-vehicule" placeholder="Plaque ou OR (vide = tous)">
+          <div class="actions"><button class="btn btn-secondaire" data-rapport="consommation" data-format="csv">CSV</button>
+            <button class="btn btn-secondaire" data-rapport="consommation" data-format="pdf">PDF</button></div>
+        </div>
+
+        <details id="details-journal" class="carte">
+          <summary>Journal d'audit</summary>
+          <button id="btn-journal-csv" class="btn btn-secondaire">Tout télécharger en CSV</button>
+          <div id="liste-journal" class="liste"></div>
+        </details>
         <h2>Liste de courses</h2>
         <div id="liste-courses" class="liste"></div>
         <button id="btn-whatsapp" class="btn btn-primaire">Partager sur WhatsApp</button>
@@ -130,10 +173,9 @@
         <h2>Fournisseurs</h2>
         <button id="btn-nouveau-fournisseur" class="btn btn-secondaire">+ Nouveau fournisseur</button>
         <div id="liste-fournisseurs" class="liste"></div>
-        <h2>Plus</h2>
+        <h2>Compte</h2>
         <div class="carte">
-          <p>Inventaire, exports et journal : étape 5.</p>
-          <p id="compte" class="secondaire"></p>
+                    <p id="compte" class="secondaire"></p>
           <button id="btn-installer" class="btn btn-primaire" hidden>Installer l'application</button>
           <button id="btn-deconnexion" class="btn btn-secondaire">Se déconnecter</button>
         </div>

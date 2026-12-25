@@ -152,3 +152,12 @@ body.mode-apercu #zone-impression { display: block; margin: 8px; }
 .ligne.dormant { border-left-color: var(--dormant); }
 summary { cursor: pointer; min-height: 32px; }
 details.carte textarea { margin: 10px 0; padding: 10px 12px; }
+
+/* ---------- Étape 5 ---------- */
+.comptage { width: 84px; flex: none; text-align: center; font-size: 1.2rem; }
+details.carte > * + * { margin-top: 10px; }
+details.carte { display: block; }
+.p-rapport { width: 194mm; font-size: 8pt; }
+.p-rapport p { margin: 2mm 0; }
+.p-rapport thead { display: table-header-group; }
+.p-rapport tr { break-inside: avoid; }
