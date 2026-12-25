@@ -173,3 +173,23 @@ textarea { padding: 10px 12px; }
 #detail-corps dd { text-align: right; overflow-wrap: anywhere; }
 #detail-corps > .btn { margin-top: 14px; }
 .btn-danger { background: var(--fond-rupture); color: var(--rupture); border-color: var(--rupture); }
+
+/* ---------- Planche : 4 grandes étiquettes par page A4 ---------- */
+#dlg-planche .carte { display: block; }
+#dlg-planche .carte > * + * { margin-top: 10px; }
+.feuille { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 6px 0; }
+.case { border: 1px dashed var(--gris); border-radius: 8px; padding: 8px; min-height: 120px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 4px; overflow-wrap: anywhere; }
+.case small { color: var(--gris); }
+.case.vide { align-items: center; justify-content: center; color: var(--gris); opacity: .5; }
+.p-planche { grid-template-rows: repeat(2, 138mm); }
+.p-planche .p-etiquette { height: 138mm; overflow: hidden; display: flex; flex-direction: column; padding: 4mm; font-size: 8.5pt; }
+.p-planche .p-etiquette .p-ref { font-size: 21pt; margin-top: 1.5mm; }
+.p-planche .p-etiquette .p-codes svg { max-height: 15mm; }
+.p-planche .p-etiquette .p-codes img { width: 20mm; height: 20mm; }
+.p-planche .p-etiquette .p-pied { margin-top: auto; }
+#zone-impression .p-planche .p-compact { table-layout: fixed; }
+#zone-impression .p-planche .p-compact th { font-size: 7.3pt; }
+#zone-impression .p-planche .p-compact th, #zone-impression .p-planche .p-compact td { padding: .4mm .8mm; line-height: 1.15; vertical-align: middle; }
+.p-planche .p-etiquette .p-ref.longue { font-size: 14pt; }
+.p-planche .p-etiquette .p-codes { margin: 1mm 0; }

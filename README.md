@@ -21,7 +21,7 @@ Gestion des pièces de rechange et du magasin d'atelier (sans prix). PWA : HTML/
 
 ## Mettre à jour
 Envoyez les nouveaux fichiers avec les mêmes noms, attendez 2 minutes, fermez et rouvrez l'application.
-Si l'ancienne version reste, changez `smart-gestion-v10` dans `sw.js` (v11, v12…).
+Si l'ancienne version reste, changez `smart-gestion-v11` dans `sw.js` (v12, v13…).
 
 ## À savoir
 - Internet est nécessaire pour lire et enregistrer les données.
@@ -37,5 +37,6 @@ Si l'ancienne version reste, changez `smart-gestion-v10` dans `sw.js` (v11, v12�
 | `atelier.js` | Sorties, retours, tableau de bord |
 | `rapports.js` | Inventaire, exports, journal |
 | `historique.js` | Historique cliquable et détails |
+| `planche.js` | Planche d'étiquettes (4 par page) |
 | `impression.js` | Fiches, étiquettes, aperçu et CSV |
 | `config.js`, `manifest.json`, `sw.js`, `assets/` | Réglages, installation, cache, logos |

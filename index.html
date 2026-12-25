@@ -76,6 +76,7 @@
           <button data-filtre="rupture">Ruptures</button><button data-filtre="archive">Archives</button>
         </div>
         <button id="btn-nouvelle-piece" class="btn btn-primaire">+ Nouvelle pièce</button>
+        <button id="btn-planche" class="btn btn-secondaire">Planche d'étiquettes</button>
         <div id="liste-pieces" class="liste"></div>
       </section>
       <section data-vue="entree" hidden>
@@ -98,7 +99,8 @@
         </form>
         <div id="succes-entree" class="carte" hidden>
           <p id="texte-succes"></p>
-          <button id="btn-imprimer-entree" class="btn btn-primaire">Imprimer</button>
+          <button id="btn-planche-entree" class="btn btn-primaire">Ajouter à la planche</button>
+          <button id="btn-imprimer-entree" class="btn btn-secondaire">Imprimer maintenant</button>
         </div>
         <h2>Dernières entrées</h2>
         <div id="historique-entrees" class="liste"></div>
@@ -219,6 +221,7 @@
       <p id="infos-piece" class="secondaire"></p>
       <button type="button" id="btn-voir-piece" class="btn btn-secondaire">Voir les détails et l'historique</button>
       <button type="submit" class="btn btn-primaire">Enregistrer</button>
+      <button type="button" id="btn-planche-piece" class="btn btn-secondaire">Ajouter à la planche</button>
       <div id="actions-piece" class="actions">
         <button type="button" id="btn-reimprimer-piece" class="btn btn-secondaire">Réimprimer</button>
         <button type="button" id="btn-archiver" class="btn btn-secondaire"></button>
@@ -281,16 +284,28 @@
       <label>Modèle<select id="imp-mode">
         <option value="A4">Fiche article A4</option><option value="ETIQUETTE">Étiquettes</option></select></label>
       <label>Format des étiquettes<select id="imp-format">
-        <option value="planche">Planche A4 (4 par page)</option><option value="58">Thermique 58 mm</option>
+        <option value="planche">A4 (4 par page)</option><option value="58">Thermique 58 mm</option>
         <option value="80">Thermique 80 mm</option></select></label>
       <button type="submit" class="btn btn-primaire">Voir l'aperçu</button>
       <button type="button" class="btn btn-secondaire" data-fermer>Annuler</button>
     </form>
   </dialog>
 
+  <dialog id="dlg-planche">
+    <div class="carte">
+      <h2>Planche d'étiquettes</h2>
+      <p class="secondaire">4 étiquettes par page A4. Rien ne s'imprime avant que vous le demandiez.</p>
+      <div id="planche-pages"></div>
+      <button type="button" id="btn-planche-imprimer" class="btn btn-primaire">Voir et imprimer</button>
+      <button type="button" id="btn-planche-vider" class="btn btn-secondaire">Vider la planche</button>
+      <button type="button" class="btn btn-secondaire" data-fermer>Fermer</button>
+    </div>
+  </dialog>
+
   <div id="barre-apercu">
     <button id="btn-fermer-apercu" class="btn btn-secondaire">Fermer</button>
     <button id="btn-imprimer" class="btn btn-primaire">Imprimer / PDF</button>
+    <button id="btn-apercu-vider" class="btn btn-secondaire" hidden>Vider la planche</button>
   </div>
   <div id="zone-impression"></div>
   <style id="style-page"></style>

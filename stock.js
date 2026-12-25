@@ -2,6 +2,7 @@
 import { initImpression, demanderImpression, esc, telechargerCsv } from "./impression.js";
 import { initRapports, chargerRapports } from "./rapports.js";
 import { initHistorique, chargerHistorique } from "./historique.js";
+import { initPlanche, chargerPlanche, ajouterPlanche, demanderAjout } from "./planche.js";
 import { initAtelier, chargerAtelier } from "./atelier.js";
 
 const $ = (s) => document.querySelector(s);
@@ -41,6 +42,7 @@ export async function recharger() {
     await chargerAtelier(pieces);
     await chargerRapports(pieces);
     await chargerHistorique(pieces);
+    await chargerPlanche(pieces);
   } catch (err) {
     $("#erreur-base").textContent = "Base inaccessible : " + err.message;
     $("#erreur-base").hidden = false;
@@ -73,6 +75,7 @@ function ouvrirPiece(p = null) {
     ? `Code-barres : ${p.code_barre} · Étiquettes imprimées : ${p.nb_etiquettes_imprimees}` : "";
   $("#actions-piece").hidden = !p;
   $("#btn-voir-piece").hidden = !p;
+  $("#btn-planche-piece").hidden = !p || !!p.supprime_le;
   if (p) $("#btn-voir-piece").dataset.fiche = p.id;
   $("#btn-archiver").textContent = p && !p.actif ? "Réactiver" : "Archiver";
   verifierDoublon();
@@ -109,6 +112,11 @@ async function enregistrerPiece(e) {
   }
   $("#dlg-piece").close();
   await recharger();
+  if (!enEdition) {
+    // nouvelle pièce : son étiquette rejoint la planche, sans s'imprimer
+    await ajouterPlanche(data.id);
+    alert("Pièce enregistrée. Son étiquette est sur la planche.");
+  }
   apresCreation?.(data);
   apresCreation = null;
 }
@@ -244,6 +252,7 @@ export function initStock(client) {
   initAtelier(db, recharger);
   initRapports(db, recharger);
   initHistorique(db, recharger);
+  initPlanche(db);
   const clic = (s, f) => $(s).addEventListener("click", f);
   $("#recherche").addEventListener("input", dessinerStock);
   clic("#filtres", (e) => {
@@ -269,6 +278,8 @@ export function initStock(client) {
     apresCreation = (p) => { $("#entree-recherche").value = ""; dessinerEntree(); $("#entree-piece").value = p.id; };
     ouvrirPiece();
   });
+  clic("#btn-planche-piece", () => { $("#dlg-piece").close(); demanderAjout(enEdition.id); });
+  clic("#btn-planche-entree", () => demanderAjout(derniere.piece_id, derniere.id, Math.min(derniere.quantite, 100)));
   clic("#btn-imprimer-entree", () => demanderImpression(trouver(derniere.piece_id), derniere));
   clic("#historique-entrees", (e) => {
     const m = entrees.find((x) => x.id === e.target.dataset.reimprimer);
