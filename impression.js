@@ -124,7 +124,7 @@ function dessiner(premier, total) {
     ["Seuil minimum", p.seuil_minimum], ["Qté du colis reçu", ou(en?.quantite)]];
   const trace = (numero) => [["Lot", ou(en?.lot_numero)], ["N° d'étiquette", numero],
     ["Étiquettes imprimées", total], ["Dernier OR", ou(so?.or_numero)],
-    ["Immatriculation", ou(contexte.mouvement?.immatriculation || so?.immatriculation)], ["Mécanicien", ou(so?.mecanicien_nom)]];
+    ["Immatriculation", ou(contexte.mouvement?.immatriculation || so?.immatriculation)], ["Destinataire", ou(so?.mecanicien_nom)]];
   const fourn = [["Fournisseur", ou(f?.nom)], ["Téléphone", ou(f?.telephone)],
     ["Délai de livraison", f ? `${f.delai_jours} jour(s)` : "—"]];
   const bloc = codes(p);
@@ -137,7 +137,7 @@ function dessiner(premier, total) {
     ${bloc}
     <h3>2. Traçabilité &amp; derniers mouvements</h3>
     ${tableau(trace(n))}
-    <table class="p-histo"><tr><th>Date</th><th>Type</th><th>Qté</th><th>OR / Plaque</th><th>Mécanicien / Motif / Lot</th></tr>
+    <table class="p-histo"><tr><th>Date</th><th>Type</th><th>Qté</th><th>OR / Plaque</th><th>Destinataire / Motif / Lot</th></tr>
     ${historique.map((m) => `<tr><td>${dateFr(m.created_at)}</td><td>${m.type}</td><td>${m.quantite}</td>
       <td>${ou([m.or_numero, m.immatriculation].filter(Boolean).join(" / "))}</td>
       <td>${ou([m.mecanicien_nom, m.motif, m.lot_numero].filter(Boolean).join(" · "))}</td></tr>`).join("")

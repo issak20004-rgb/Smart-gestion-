@@ -80,7 +80,7 @@ async function detailMouvement(id) {
     (m.type === "RETOUR" ? bloc("Pourquoi ce retour ?", [["Motif", m.motif],
       ["Explication", m.commentaire || "Aucune précision saisie"]]) : "")
     + bloc("L'opération", [["Date", dateFr(m.created_at)], ["Quantité", qte(m)], ["Numéro d'OR", m.or_numero],
-      ["Immatriculation", m.immatriculation], ["Mécanicien", m.mecanicien_nom], ["Lot", m.lot_numero],
+      ["Immatriculation", m.immatriculation], ["Destinataire", m.mecanicien_nom], ["Qualité", m.destinataire_type], ["Lot", m.lot_numero],
       ["Motif", m.type === "RETOUR" ? null : m.motif]])
     + (origine ? bloc("Sortie d'origine", [["Date", dateFr(origine.created_at)], ["Quantité sortie", origine.quantite]]) : "")
     + retours.map((r) => bloc("Retour sur cette sortie", [["Date", dateFr(r.created_at)], ["Quantité", r.quantite],

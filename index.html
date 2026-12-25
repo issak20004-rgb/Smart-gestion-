@@ -49,7 +49,7 @@
           <div><b id="kpi-entrees">0</b>Entrées</div><div><b id="kpi-sorties">0</b>Sorties</div><div><b id="kpi-retours">0</b>Retours</div>
         </div>
         <h2>Historique des activités</h2>
-        <input id="histo-recherche" type="search" placeholder="Pièce, plaque, OR, mécanicien, motif">
+        <input id="histo-recherche" type="search" placeholder="Pièce, plaque, OR, destinataire, motif">
         <div id="histo-filtres" class="filtres">
           <button data-type="" class="actif">Tout</button><button data-type="ENTREE">Entrées</button>
           <button data-type="SORTIE">Sorties</button><button data-type="RETOUR">Retours</button>
@@ -112,11 +112,13 @@
           <p id="sortie-dispo" class="secondaire"></p>
           <label for="sortie-quantite">Quantité *</label>
           <input id="sortie-quantite" type="number" min="1" step="1" inputmode="numeric">
-          <label for="sortie-or">Numéro d'OR (ou immatriculation)</label>
+          <label for="sortie-or">Numéro d'OR (facultatif)</label>
           <input id="sortie-or" autocapitalize="characters">
-          <label for="sortie-immat">Immatriculation</label>
+          <label for="sortie-immat">Immatriculation (facultatif)</label>
           <input id="sortie-immat" autocapitalize="characters">
-          <label for="sortie-meca">Mécanicien *</label>
+          <label for="sortie-type">Qui récupère la pièce ?</label>
+          <select id="sortie-type"><option>Mécanicien</option><option>Autre personne</option></select>
+          <label for="sortie-meca">Nom du destinataire *</label>
           <input id="sortie-meca" list="liste-mecaniciens">
           <datalist id="liste-mecaniciens"></datalist>
           <p id="sortie-blocage" class="secondaire"></p>
@@ -129,7 +131,7 @@
           <button type="button" id="btn-mecaniciens" class="btn btn-secondaire">Enregistrer la liste</button>
         </details>
         <h2>Sorties et retours</h2>
-        <input id="retour-recherche" type="search" placeholder="OR, plaque, mécanicien, référence">
+        <input id="retour-recherche" type="search" placeholder="OR, plaque, destinataire, référence">
         <div id="liste-sorties" class="liste"></div>
       </section>
       <section data-vue="plus" hidden>

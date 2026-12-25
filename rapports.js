@@ -147,22 +147,22 @@ const RAPPORTS = {
     for (const m of await mouvementsPeriode()) {
       if (m.type !== "SORTIE" && m.type !== "RETOUR") continue;
       if (cle && !`${m.immatriculation} ${m.or_numero}`.toUpperCase().includes(cle)) continue;
-      const id = JSON.stringify([m.immatriculation, m.or_numero, m.piece_id]);
+      const id = JSON.stringify([m.immatriculation, m.or_numero, m.mecanicien_nom, m.piece_id]);
       const g = groupes.get(id) || { m, sorti: 0, retour: 0 };
       if (m.type === "SORTIE") g.sorti += m.quantite; else g.retour += m.quantite;
       groupes.set(id, g);
     }
     return {
       titre: "Consommation par véhicule / OR",
-      colonnes: ["Immatriculation", "OR", "Référence", "Désignation", "Sorti", "Retourné", "Consommé"],
-      lignes: [...groupes.values()].map(({ m, sorti, retour }) => [m.immatriculation, m.or_numero,
+      colonnes: ["Immatriculation", "OR", "Destinataire", "Référence", "Désignation", "Sorti", "Retourné", "Consommé"],
+      lignes: [...groupes.values()].map(({ m, sorti, retour }) => [m.immatriculation, m.or_numero, m.mecanicien_nom,
         trouver(m.piece_id).reference_interne, trouver(m.piece_id).designation, sorti, retour, sorti - retour])
         .sort((a, b) => String(a[0]).localeCompare(String(b[0])) || String(a[1]).localeCompare(String(b[1]))),
     };
   },
   mouvements: async () => ({
     titre: "Historique des mouvements",
-    colonnes: ["Date", "Type", "Référence", "Qté", "OR", "Immatriculation", "Mécanicien", "Lot", "Motif", "Explication"],
+    colonnes: ["Date", "Type", "Référence", "Qté", "OR", "Immatriculation", "Destinataire", "Lot", "Motif", "Explication"],
     lignes: (await mouvementsPeriode()).map((m) => [dateFr(m.created_at), m.type,
       trouver(m.piece_id).reference_interne, m.type === "AJUSTEMENT" ? signe(m.quantite) : m.quantite,
       m.or_numero, m.immatriculation, m.mecanicien_nom, m.lot_numero, m.motif, m.commentaire]),

@@ -49,6 +49,7 @@ const champs = () => ({
   or: $("#sortie-or").value.trim(),
   immat: $("#sortie-immat").value.trim(),
   meca: $("#sortie-meca").value.trim(),
+  type: $("#sortie-type").value,
 });
 
 // Le bouton reste bloqué tant qu'il manque une information
@@ -56,8 +57,7 @@ function controler() {
   const c = champs(), manque = [];
   if (!c.piece) manque.push("la pièce");
   if (!Number.isInteger(c.quantite) || c.quantite < 1) manque.push("la quantité");
-  if (!c.or && !c.immat) manque.push("l'OR ou l'immatriculation");
-  if (!c.meca) manque.push("le mécanicien");
+  if (!c.meca) manque.push("le destinataire");
   const trop = c.piece && c.quantite > c.piece.quantite_disponible;
   $("#sortie-dispo").textContent = c.piece ? `Disponible : ${c.piece.quantite_disponible}` : "";
   $("#sortie-blocage").textContent = trop ? `Stock insuffisant : ${c.piece.quantite_disponible} disponible(s).`
@@ -75,7 +75,14 @@ function dessinerSortie() {
   select.value = liste.some((p) => p.id === choisi) ? choisi : q && liste.length === 1 ? liste[0].id : "";
   $("#liste-mecaniciens").innerHTML = mecaniciens.map((m) => `<option value="${esc(m)}">`).join("");
   if (document.activeElement !== $("#mecaniciens")) $("#mecaniciens").value = mecaniciens.join("\n");
+  suggestions();
   controler();
+}
+
+// les noms des mécaniciens ne sont proposés que pour un mécanicien
+function suggestions() {
+  if ($("#sortie-type").value === "Mécanicien") $("#sortie-meca").setAttribute("list", "liste-mecaniciens");
+  else $("#sortie-meca").removeAttribute("list");
 }
 
 async function validerSortie(e) {
@@ -84,9 +91,10 @@ async function validerSortie(e) {
   $("#btn-sortie").disabled = true;   // évite un double enregistrement
   const { error } = await db.rpc("enregistrer_sortie", {
     p_piece_id: c.piece.id, p_quantite: c.quantite, p_mecanicien_nom: c.meca,
-    p_or_numero: c.or || null, p_immatriculation: c.immat || null });
+    p_or_numero: c.or || null, p_immatriculation: c.immat || null, p_destinataire_type: c.type });
   if (error) { alert(error.message); return controler(); }
   e.target.reset();
+  suggestions();
   await rafraichir();
   $("#sortie-succes").textContent = `✅ Sortie enregistrée : ${c.quantite} × ${c.piece.reference_interne}.`;
   $("#sortie-succes").hidden = false;
@@ -113,8 +121,8 @@ function dessinerHistorique() {
     const p = trouver(s.piece_id), reste = restant(s);
     return `<div class="ligne" data-mvt="${s.id}"><span><strong>${esc(p?.reference_interne)}</strong> × ${s.quantite}
       ${reste < s.quantite ? `<small>(retourné : ${s.quantite - reste})</small>` : ""}
-      <br><small>${dateFr(s.created_at)} · ${esc([s.or_numero, s.immatriculation].filter(Boolean).join(" / "))}
-      · ${esc(s.mecanicien_nom)}</small></span>
+      <br><small>${esc([dateFr(s.created_at), s.or_numero, s.immatriculation,
+      s.mecanicien_nom + (s.destinataire_type === "Autre personne" ? " (autre)" : "")].filter(Boolean).join(" · "))}</small></span>
       ${reste > 0 && !p?.supprime_le ? `<button class="btn btn-secondaire petit" data-retour="${s.id}">Retour</button>` : ""}</div>`;
   }).join("") || `<p class="secondaire">Aucune sortie.</p>`;
 }
@@ -201,6 +209,7 @@ export function initAtelier(client, recharger) {
   sur("#form-sortie", "input", () => { $("#sortie-succes").hidden = true; controler(); });
   sur("#sortie-recherche", "input", dessinerSortie);
   sur("#form-sortie", "submit", validerSortie);
+  sur("#sortie-type", "change", suggestions);
   sur("#btn-mecaniciens", "click", () => enregistrerParametre("mecaniciens",
     [...new Set($("#mecaniciens").value.split("\n").map((m) => m.trim()).filter(Boolean))]));
   sur("#retour-recherche", "input", dessinerHistorique);
